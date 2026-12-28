@@ -27,9 +27,22 @@ Cada asignatura es una carpeta de `study-data/notes/` con los apuntes en `.txt`,
 
 ## Publicar una versión
 
-`pnpm release` compila para Windows, comprime y firma en `release-site/public/`. La aplicación solo
-instala versiones cuya firma coincide con la clave pública de `server/updates/release.cs`.
+Con la versión nueva en `package.json`, y el commit ya subido:
+
+```sh
+pnpm release         # compila para Windows, comprime y firma en dist/signed/
+pnpm publish:github  # crea la versión en GitHub Releases con esos archivos
+```
+
+La aplicación busca la última versión en GitHub y solo instala las firmadas con la clave que
+corresponde a `server/updates/release.cs`. Si haces tu propia copia, cambia esa clave pública y la
+dirección de `server/app-settings.cs`.
 
 ## Componentes de otros
 
 `src/web/components/arc/` es de [Arc UI](https://uiarc.dev), con licencia MIT.
+
+## Licencia
+
+[MIT](LICENSE). Proyecto independiente, sin relación con Anthropic. Cada persona usa su propia cuenta
+de Claude y acepta sus condiciones.
