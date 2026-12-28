@@ -1,0 +1,83 @@
+using System.Collections.Immutable;
+using System.Text.Json.Serialization;
+
+namespace ExamTrainer.Domain;
+
+[JsonConverter(typeof(JsonStringEnumConverter<Outcome>))]
+public enum Outcome
+{
+    [JsonStringEnumMemberName("correct")] Correct,
+    [JsonStringEnumMemberName("wrong")] Wrong,
+    [JsonStringEnumMemberName("blank")] Blank,
+    [JsonStringEnumMemberName("graded")] Graded,
+}
+
+public sealed record QuestionResult(string QuestionId, Outcome Outcome, double Points);
+
+public sealed record ExamResult(
+    ImmutableArray<QuestionResult> Questions,
+    double LostToPenalty,
+    double Total,
+    double Maximum
+)
+{
+    public double OutOfTen => Maximum == 0 ? 0 : Total / Maximum * 10;
+
+    public static ExamResult Of(
+        Exam exam,
+        ImmutableDictionary<string, Answer> answers,
+        ImmutableArray<EssayGrade> grades
+    )
+    {
+        var choices = exam.Questions.OfType<ChoiceQuestion>().ToList();
+        var pointsPerChoice = choices.Count == 0 ? 0 : exam.ChoicePoints / choices.Count;
+        var results = exam
+            .Questions.Select(question =>
+                question switch
+                {
+                    ChoiceQuestion choice => Grade(choice, answers, pointsPerChoice),
+                    EssayQuestion essay => Grade(essay, answers, grades),
+                    _ => throw new InvalidOperationException("Unknown question"),
+                }
+            )
+            .ToImmutableArray();
+        var wrong = results.Count(result => result.Outcome == Outcome.Wrong);
+        var lost = wrong * exam.WrongAnswerPenalty * pointsPerChoice;
+        var earned = results.Where(r => r.Outcome != Outcome.Graded).Sum(r => r.Points);
+        var essays = results.Where(r => r.Outcome == Outcome.Graded).Sum(r => r.Points);
+        var essayMaximum = exam.Questions.OfType<EssayQuestion>().Sum(essay => essay.Points);
+        var choiceMaximum = choices.Count == 0 ? 0 : exam.ChoicePoints;
+        return new(results, lost, Math.Max(0, earned - lost) + essays, choiceMaximum + essayMaximum);
+    }
+
+    private static QuestionResult Grade(
+        ChoiceQuestion question,
+        ImmutableDictionary<string, Answer> answers,
+        double points
+    )
+    {
+        if (!answers.TryGetValue(question.Id, out var answer))
+            return new(question.Id, Outcome.Blank, 0);
+        return answer.Choice == question.CorrectIndex
+            ? new(question.Id, Outcome.Correct, points)
+            : new(question.Id, Outcome.Wrong, 0);
+    }
+
+    private static QuestionResult Grade(
+        EssayQuestion question,
+        ImmutableDictionary<string, Answer> answers,
+        ImmutableArray<EssayGrade> grades
+    )
+    {
+        if (!answers.ContainsKey(question.Id))
+            return new(question.Id, Outcome.Blank, 0);
+        var covered = grades
+            .Where(grade => grade.QuestionId == question.Id)
+            .SelectMany(grade => grade.CoveredKeyPoints)
+            .Where(index => index >= 0 && index < question.KeyPoints.Length)
+            .Distinct()
+            .Count();
+        var share = (double)covered / question.KeyPoints.Length;
+        return new(question.Id, Outcome.Graded, share * question.Points);
+    }
+}

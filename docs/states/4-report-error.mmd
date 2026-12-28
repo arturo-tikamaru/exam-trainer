@@ -1,0 +1,15 @@
+stateDiagram-v2
+  direction LR
+  state "Escribir en el ticket<br/>agente apagado, reloj parado" as writing_report
+  state "Comprobarlo<br/>el agente lee apuntes, reloj parado" as checking_report
+  state "Más: actualizar, errores y registros<br/>agente apagado" as browsing_tickets
+  [*] --> writing_report: Reportar un error
+  writing_report --> checking_report: Enviar mensaje
+  checking_report --> writing_report: Corregido, estaba bien o pide un dato
+  writing_report --> [*]: Cerrar ticket o volver, sigue el reloj
+  [*] --> browsing_tickets: Más
+  browsing_tickets --> [*]: Exámenes o Tarjetas
+  classDef off fill:#f4f4f5,stroke:#a1a1aa,color:#18181b
+  classDef on fill:#dbeafe,stroke:#2563eb,color:#172554
+  class writing_report,browsing_tickets off
+  class checking_report on

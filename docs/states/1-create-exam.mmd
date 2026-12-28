@@ -1,0 +1,17 @@
+stateDiagram-v2
+  direction LR
+  state "En cola<br/>agente apagado" as queued
+  state "Preparar examen o tarjetas<br/>el agente lee apuntes<br/>y exámenes anteriores" as working
+  state "Listo<br/>agente apagado" as ready
+  state "No se pudo<br/>agente apagado" as failed
+  [*] --> queued: Crear examen o Crear 15
+  queued --> working: Le toca
+  working --> working: No es válido, hasta 3 veces
+  working --> ready: Es válido
+  working --> failed: Falla
+  failed --> queued: Probar otra vez
+  ready --> [*]: Hacer examen o Estudiar
+  classDef off fill:#f4f4f5,stroke:#a1a1aa,color:#18181b
+  classDef on fill:#dbeafe,stroke:#2563eb,color:#172554
+  class queued,ready,failed off
+  class working on

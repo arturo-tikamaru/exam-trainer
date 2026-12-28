@@ -1,0 +1,10 @@
+stateDiagram-v2
+  direction LR
+  state "Elegir tarjetas<br/>agente apagado" as choosing_cards
+  state "Estudiar<br/>agente apagado" as studying_cards
+  [*] --> choosing_cards
+  choosing_cards --> studying_cards: Repasar las que tocan o estudiar las nuevas
+  studying_cards --> choosing_cards: Terminar
+  classDef off fill:#f4f4f5,stroke:#a1a1aa,color:#18181b
+  classDef on fill:#dbeafe,stroke:#2563eb,color:#172554
+  class choosing_cards,studying_cards off

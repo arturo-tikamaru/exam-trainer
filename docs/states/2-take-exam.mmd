@@ -1,0 +1,16 @@
+stateDiagram-v2
+  direction LR
+  state "Simulacro<br/>agente apagado, con reloj" as answering
+  state "Con ayuda<br/>el agente lee apuntes, sin reloj" as practicing
+  state "Corregir desarrollo<br/>el agente lee apuntes" as grading
+  state "Repasar<br/>el agente lee apuntes<br/>y busca en internet" as reviewing
+  [*] --> answering: Sin ayuda
+  [*] --> practicing: Con ayuda
+  answering --> grading: Entregar
+  practicing --> grading: Entregar
+  grading --> reviewing: Nota lista
+  reviewing --> [*]: Otro examen
+  classDef off fill:#f4f4f5,stroke:#a1a1aa,color:#18181b
+  classDef on fill:#dbeafe,stroke:#2563eb,color:#172554
+  class answering off
+  class practicing,grading,reviewing on
