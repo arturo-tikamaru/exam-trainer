@@ -23,6 +23,8 @@ public sealed class ActivityLog(AppSettings settings, TimeProvider clock)
     private static readonly string Version =
         Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "";
 
+    private readonly Lock gate = new();
+
     public string Folder { get; } = Path.Combine(settings.StudyFolder, "logs");
 
     public void Note(string kind, string detail) => Write(kind, false, detail);
@@ -53,7 +55,8 @@ public sealed class ActivityLog(AppSettings settings, TimeProvider clock)
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(path) ?? Folder);
-                File.AppendAllText(path, text);
+                lock (gate)
+                    File.AppendAllText(path, text);
                 return;
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException)

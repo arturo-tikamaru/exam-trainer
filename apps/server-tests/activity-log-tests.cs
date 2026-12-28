@@ -70,7 +70,7 @@ public sealed class ActivityLogTests : IDisposable
     }
 
     [Fact]
-    public async Task Two_programs_can_write_at_the_same_time()
+    public async Task Many_tasks_can_write_at_the_same_time()
     {
         await Task.WhenAll(Enumerable.Range(0, 60).Select(n => Task.Run(() => log.Note("step", $"{n}"))));
         Assert.Equal(60, Entries().Select(entry => entry.Detail).Distinct().Count());
