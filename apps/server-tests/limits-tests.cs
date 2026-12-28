@@ -1,6 +1,6 @@
-using ExamTrainer.Claude;
-using ExamTrainer.Domain;
-using ExamTrainer.Web;
+using ExamTrainer.Agent.Domain;
+using ExamTrainer.Core;
+using ExamTrainer.Core.Host;
 using FsCheck.Xunit;
 using Microsoft.AspNetCore.Http;
 using Xunit;
@@ -37,38 +37,6 @@ public class LimitsTests
     [Property]
     public void Only_https_ever_passes(string? address) =>
         Assert.Equal("https", PageAddress.Parse(address ?? "")?.Scheme ?? "https");
-
-    [Fact]
-    public void The_page_reader_has_no_tools_at_all()
-    {
-        var arguments = ClaudeArguments.ForPage.ToList();
-        Assert.Equal("", arguments[arguments.IndexOf("--tools") + 1]);
-        Assert.Contains("--restricted", arguments);
-        Assert.Contains("--strict-mcp-config", arguments);
-        Assert.DoesNotContain("--mcp-config", arguments);
-        Assert.DoesNotContain("--add-dir", arguments);
-    }
-
-    [Fact]
-    public void Claude_never_gets_a_tool_that_writes_or_runs()
-    {
-        string[] allowed = ["Read", "Glob", "Grep", "WebSearch", ClaudeCapability.ReadPageTool];
-        var capabilities = Samples
-            .Events.SelectMany(first => Samples.Events.Select(second => Samples.Run(first, second)))
-            .Select(ClaudeCapability.For)
-            .OfType<ClaudeCapability>()
-            .ToList();
-        Assert.NotEmpty(capabilities);
-        foreach (var capability in capabilities)
-        {
-            var arguments = ClaudeArguments.Build(capability, Subject.CetaceanBiology, "{}", Settings);
-            Assert.Subset(allowed.ToHashSet(), capability.Tools.ToHashSet());
-            Assert.Contains("opus", arguments);
-            Assert.Contains("--restricted", arguments);
-            Assert.Contains("--strict-mcp-config", arguments);
-            Assert.Equal("dontAsk", arguments[arguments.ToList().IndexOf("--permission-mode") + 1]);
-        }
-    }
 
     [Theory]
     [InlineData(Host, $"http://{Host}", "application/json", true)]

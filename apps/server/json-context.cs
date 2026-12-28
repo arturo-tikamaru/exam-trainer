@@ -1,11 +1,15 @@
 using System.Collections.Immutable;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ExamTrainer.Claude;
-using ExamTrainer.Domain;
-using ExamTrainer.Logging;
-using ExamTrainer.Updates;
-using ExamTrainer.Web;
+using ExamTrainer.Agent.Domain;
+using ExamTrainer.Agent.Infra;
+using ExamTrainer.Core;
+using ExamTrainer.Core.Host;
+using ExamTrainer.Core.Logging;
+using ExamTrainer.Study.Domain;
+using ExamTrainer.Study.Infra;
+using ExamTrainer.Study.Presentation;
+using ExamTrainer.Updates.Domain;
 
 namespace ExamTrainer;
 

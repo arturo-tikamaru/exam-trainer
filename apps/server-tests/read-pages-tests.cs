@@ -1,6 +1,6 @@
 using System.Text.Json;
-using ExamTrainer.Domain;
-using ExamTrainer.Web;
+using ExamTrainer.Agent.Infra;
+using ExamTrainer.Study.Domain;
 using Xunit;
 
 namespace ExamTrainer.Tests;

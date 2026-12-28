@@ -1,7 +1,10 @@
 using System.Text.Json;
-using ExamTrainer.Claude;
-using ExamTrainer.Domain;
-using ExamTrainer.Logging;
+using ExamTrainer.Agent.Application;
+using ExamTrainer.Agent.Infra;
+using ExamTrainer.Core;
+using ExamTrainer.Core.Logging;
+using ExamTrainer.Study.Application;
+using ExamTrainer.Study.Domain;
 using Xunit;
 
 namespace ExamTrainer.Tests;

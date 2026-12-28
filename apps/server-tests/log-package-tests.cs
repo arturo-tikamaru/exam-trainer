@@ -1,5 +1,5 @@
 using System.IO.Compression;
-using ExamTrainer.Logging;
+using ExamTrainer.Core.Logging;
 using Xunit;
 
 namespace ExamTrainer.Tests;

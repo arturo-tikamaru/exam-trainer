@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using ExamTrainer.Domain;
+using ExamTrainer.Study.Domain;
 using FsCheck.Xunit;
 using Xunit;
 

@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
-using ExamTrainer.Claude;
-using ExamTrainer.Domain;
+using ExamTrainer.Study.Domain;
+using ExamTrainer.Study.Infra;
 using FsCheck.Xunit;
 using Xunit;
 

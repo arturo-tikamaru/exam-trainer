@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
-using ExamTrainer.Logging;
+using ExamTrainer.Core.Logging;
+using ExamTrainer.Study.Domain;
 using Xunit;
 
 namespace ExamTrainer.Tests;

@@ -1,4 +1,4 @@
-using ExamTrainer.Domain;
+using ExamTrainer.Study.Domain;
 using Xunit;
 
 namespace ExamTrainer.Tests;

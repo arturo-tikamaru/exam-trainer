@@ -1,0 +1,22 @@
+rules:
+  presentation: [application, domain]
+  infra: [application, domain]
+  application: [domain]
+  domain: []
+  other modules: [application]
+  other contexts: []
+  apps: [packages]
+  packages: [packages]
+parts:
+  apps/server:
+    folders:
+      modules/*/presentation: presentation
+      modules/*/application: application
+      modules/*/domain: domain
+      modules/*/infra: infra
+      modules/core: shared
+      '*-module.cs': none
+  apps/server-tests: {}
+  apps/web: {}
+  packages/*:
+    kind: package

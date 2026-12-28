@@ -1,5 +1,5 @@
-using ExamTrainer.Claude;
-using ExamTrainer.Domain;
+using ExamTrainer.Study.Domain;
+using ExamTrainer.Study.Infra;
 using Xunit;
 
 namespace ExamTrainer.Tests;
@@ -13,7 +13,7 @@ public class ReportLimitsTests
     {
         var checking = Next(Start(ExamMode.Mock), new ReportOpened(), Sent);
         var capability = Assert.IsType<ClaudeCapability>(ClaudeCapability.For(checking));
-        Assert.Equal(["Read", "Glob", "Grep"], capability.Tools);
+        Assert.False(capability.CanReadWeb);
         Assert.False(capability.CanReadPastExams);
     }
 

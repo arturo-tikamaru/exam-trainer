@@ -1,7 +1,9 @@
-using ExamTrainer.Claude;
-using ExamTrainer.Domain;
-using ExamTrainer.Logging;
-using ExamTrainer.Storage;
+using ExamTrainer.Agent.Infra;
+using ExamTrainer.Core;
+using ExamTrainer.Core.Logging;
+using ExamTrainer.Study.Application;
+using ExamTrainer.Study.Domain;
+using ExamTrainer.Study.Infra;
 using Xunit;
 
 namespace ExamTrainer.Tests;
@@ -78,7 +80,7 @@ public sealed class TaskBoardTests : IDisposable
         var log = new ActivityLog(settings, TimeProvider.System);
         var (store, notes) = (new TaskStore(settings), new StudyNotes(settings, log));
         var (records, decks) = (new RecordStore(settings), new DeckStore(settings, TimeProvider.System));
-        var claude = new ClaudeClient(settings, new ClaudeProcess(log));
+        var claude = new StudyClaude(settings, new ClaudeProgram(settings, new ClaudeProcess(log)));
         var jobs = new ClaudeJobs(claude, new ReportChecker(claude, notes), decks, new(notes, records, decks, store), notes);
         return new(store, new JobGuard(jobs, log), log);
     }

@@ -1,6 +1,9 @@
 using System.Net;
-using ExamTrainer.Logging;
-using ExamTrainer.Updates;
+using ExamTrainer.Core;
+using ExamTrainer.Core.Logging;
+using ExamTrainer.Study.Domain;
+using ExamTrainer.Updates.Application;
+using ExamTrainer.Updates.Infra;
 using Xunit;
 
 namespace ExamTrainer.Tests;
@@ -17,7 +20,11 @@ public sealed class UpdaterTests : IDisposable
         using var site = new FakeSite();
         using var http = new HttpClient(site);
         var settings = new AppSettings(folder, "obscura", "claude", 5318, new("https://example.com/releases/"));
-        var updater = new Updater(settings, http, new ActivityLog(settings, TimeProvider.System));
+        var updater = new Updater(
+            new PublishedReleases(settings, http),
+            new ProgramInstaller(),
+            new ActivityLog(settings, TimeProvider.System)
+        );
         var view = await updater.SearchAsync(TestContext.Current.CancellationToken);
         Assert.Equal((null, false), (view.Next, view.IsChecked));
         Assert.Equal(

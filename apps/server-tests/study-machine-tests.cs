@@ -1,4 +1,4 @@
-using ExamTrainer.Domain;
+using ExamTrainer.Study.Domain;
 using FsCheck.Xunit;
 using Xunit;
 
@@ -51,7 +51,7 @@ public class StudyMachineTests
         var capability = ClaudeCapability.For(state);
         if (state is Answering or Ready or Choosing or StudyingCards or WritingReport)
             Assert.Null(capability);
-        if (capability?.Tools.Contains("WebSearch") == true)
+        if (capability?.CanReadWeb == true)
             Assert.IsType<Reviewing>(state);
         if (state is Taking taking)
         {

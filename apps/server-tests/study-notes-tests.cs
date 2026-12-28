@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using ExamTrainer.Claude;
-using ExamTrainer.Domain;
-using ExamTrainer.Logging;
-using ExamTrainer.Storage;
+using ExamTrainer.Core;
+using ExamTrainer.Core.Logging;
+using ExamTrainer.Study.Domain;
+using ExamTrainer.Study.Infra;
 using Xunit;
 
 namespace ExamTrainer.Tests;

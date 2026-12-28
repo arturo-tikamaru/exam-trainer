@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
-using ExamTrainer.Domain;
+using ExamTrainer.Core;
+using ExamTrainer.Study.Domain;
 
 namespace ExamTrainer.Tests;
 

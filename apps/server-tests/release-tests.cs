@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
-using ExamTrainer.Updates;
+using ExamTrainer.Updates.Domain;
 using Xunit;
 
 namespace ExamTrainer.Tests;

@@ -1,10 +1,15 @@
 using System.Runtime.InteropServices;
 using ExamTrainer;
-using ExamTrainer.Claude;
-using ExamTrainer.Logging;
-using ExamTrainer.Storage;
+using ExamTrainer.Agent;
+using ExamTrainer.Agent.Infra;
+using ExamTrainer.Core;
+using ExamTrainer.Core.Host;
+using ExamTrainer.Core.Logging;
+using ExamTrainer.Study;
+using ExamTrainer.Study.Presentation;
 using ExamTrainer.Updates;
-using ExamTrainer.Web;
+using ExamTrainer.Updates.Infra;
+using ExamTrainer.Updates.Presentation;
 
 const string DevelopmentHost = "127.0.0.1:5317";
 const string ContentPolicy =
@@ -15,11 +20,11 @@ var settings = AppSettings.Load();
 ClaudeHome.Prepare(settings.ClaudePath);
 if (args is [ClaudeArguments.WebToolsCommand])
 {
-    await WebTools.RunAsync(settings);
+    await AgentModule.RunWebToolsAsync(settings);
     return;
 }
 
-var isRestart = args is [Updater.RestartCommand];
+var isRestart = args is [ProgramInstaller.RestartCommand];
 if (isRestart)
     await AppWindow.WaitForPortAsync(settings.Port);
 if (!AppWindow.IsPortFree(settings.Port))
@@ -41,28 +46,9 @@ builder
     .AddSingleton(TimeProvider.System)
     .AddSingleton<ActivityLog>()
     .AddSingleton<ILoggerProvider, ServerErrors>()
-    .AddSingleton<StudyNotes>()
-    .AddSingleton<RecordStore>()
-    .AddSingleton<DeckStore>()
-    .AddSingleton<TicketStore>()
-    .AddSingleton<StudyArchive>()
-    .AddSingleton<SessionFile>()
-    .AddSingleton<StudyMaterial>()
-    .AddSingleton<ClaudeProcess>()
-    .AddSingleton<ClaudeClient>()
-    .AddSingleton<ReportChecker>()
-    .AddSingleton<ClaudeJobs>()
-    .AddSingleton<JobGuard>()
-    .AddSingleton<TaskStore>()
-    .AddSingleton<TopicStore>()
-    .AddSingleton<TaskBoard>()
-    .AddSingleton<TaskRequests>()
-    .AddSingleton<TodayPlan>()
-    .AddSingleton<SessionWork>()
-    .AddSingleton<StudySession>()
-    .AddSingleton<DoubtDesk>()
-    .AddSingleton<HttpClient>()
-    .AddSingleton<Updater>();
+    .AddAgent()
+    .AddStudy()
+    .AddUpdates();
 
 var app = builder.Build();
 var log = app.Services.GetRequiredService<ActivityLog>();
@@ -84,7 +70,8 @@ app.Use(
     }
 );
 app.MapStudy();
-app.MapMaintenance();
+app.MapUpdates();
+app.MapLogs();
 app.MapGet("/{**path}", (string? path) => Screens.Find(path));
 if (!isRestart)
     app.Lifetime.ApplicationStarted.Register(() => AppWindow.Open(settings.Port));

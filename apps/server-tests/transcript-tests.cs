@@ -1,4 +1,4 @@
-using ExamTrainer.Claude;
+using ExamTrainer.Core.Logging;
 using Xunit;
 
 namespace ExamTrainer.Tests;

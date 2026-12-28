@@ -1,5 +1,5 @@
-using ExamTrainer.Claude;
-using ExamTrainer.Domain;
+using ExamTrainer.Study.Domain;
+using ExamTrainer.Study.Infra;
 using Xunit;
 
 namespace ExamTrainer.Tests;

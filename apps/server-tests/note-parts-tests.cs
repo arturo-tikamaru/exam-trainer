@@ -1,4 +1,5 @@
-using ExamTrainer.Storage;
+using ExamTrainer.Core;
+using ExamTrainer.Study.Domain;
 using FsCheck.Xunit;
 using Xunit;
 
@@ -11,7 +12,7 @@ public class NotePartsTests
     {
         var text = string.Join('\n', Enumerable.Repeat(string.Join('\n', lines), repeats));
         var joined = string.Concat(NoteParts.Split("apuntes.txt", text).Select(part => part.Text));
-        Assert.Equal(StudyNotes.Simplify(text), StudyNotes.Simplify(joined));
+        Assert.Equal(Quotes.Simplify(text), Quotes.Simplify(joined));
     }
 
     [Fact]

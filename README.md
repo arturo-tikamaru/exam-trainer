@@ -48,8 +48,8 @@ pnpm publish:github  # crea la versión en GitHub Releases con esos archivos
 ```
 
 La aplicación busca la última versión en GitHub y solo instala las firmadas con la clave que
-corresponde a `apps/server/updates/release.cs`. Si haces tu propia copia, cambia esa clave pública y la
-dirección de `apps/server/app-settings.cs`.
+corresponde a `apps/server/modules/updates/domain/release.cs`. Si haces tu propia copia, cambia esa clave pública y la
+dirección de `apps/server/modules/core/app-settings.cs`.
 
 ## Componentes de otros
 
