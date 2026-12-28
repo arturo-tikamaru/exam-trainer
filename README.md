@@ -5,6 +5,19 @@ tarjetas, los corrige y responde dudas con Claude Code, que se ejecuta con la cu
 
 Un solo programa: servidor en C# (.NET 10) con la web de React dentro.
 
+## Cómo está organizado
+
+| Carpeta             | Qué es                                                        |
+| ------------------- | ------------------------------------------------------------- |
+| `apps/web`          | La pantalla: React y Vite                                     |
+| `apps/server`       | El programa en C# que se instala, con la web dentro           |
+| `apps/server-tests` | Las pruebas del servidor                                      |
+| `packages/contract` | Los datos que la web recibe del servidor, comprobados con Zod |
+| `packages/scripts`  | Crear y firmar versiones                                      |
+
+pnpm une la web y los paquetes. El servidor es de .NET y sus dependencias van en
+`apps/server/exam-trainer.csproj`.
+
 ## Qué no está aquí
 
 Los apuntes, los exámenes, las tarjetas y los registros viven en `study-data/`, que git ignora. La
@@ -35,12 +48,12 @@ pnpm publish:github  # crea la versión en GitHub Releases con esos archivos
 ```
 
 La aplicación busca la última versión en GitHub y solo instala las firmadas con la clave que
-corresponde a `server/updates/release.cs`. Si haces tu propia copia, cambia esa clave pública y la
-dirección de `server/app-settings.cs`.
+corresponde a `apps/server/updates/release.cs`. Si haces tu propia copia, cambia esa clave pública y la
+dirección de `apps/server/app-settings.cs`.
 
 ## Componentes de otros
 
-`src/web/components/arc/` es de [Arc UI](https://uiarc.dev), con licencia MIT.
+`apps/web/src/components/arc/` es de [Arc UI](https://uiarc.dev), con licencia MIT.
 
 ## Licencia
 

@@ -1,3 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
 nodeVersion: 24.24.0
 engineStrict: true
 allowBuilds:

@@ -1,22 +1,22 @@
 {
-  "ignorePatterns": ["src/web/components/arc/**"],
+  "ignorePatterns": ["apps/web/src/components/arc/**"],
   "ignoreDependencies": ["@hugeicons/core-free-icons", "@hugeicons/react", "motion"],
   "health": {
     "maxCyclomatic": 10,
     "maxCognitive": 12,
     "thresholdOverrides": [
       {
-        "files": ["src/web/app.tsx"],
+        "files": ["apps/web/src/app.tsx"],
         "maxCyclomatic": 20,
         "maxCrap": 300,
         "reason": "One flat case per state of the study machine"
       },
       {
-        "files": ["src/web/parts/**", "src/web/screens/**", "src/web/*.ts"],
+        "files": ["apps/web/src/parts/**", "apps/web/src/screens/**", "apps/web/src/*.ts"],
         "maxCrap": 100,
         "reason": "Covered by the browser walkthrough, which fallow cannot see"
       }
     ]
   },
-  "entry": ["scripts/release.ts"]
+  "entry": ["packages/scripts/src/release.ts"]
 }
