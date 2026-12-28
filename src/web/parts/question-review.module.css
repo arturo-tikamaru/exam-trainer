@@ -1,0 +1,23 @@
+.item {
+  display: grid;
+  justify-items: start;
+  gap: 0.625rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.item h2 {
+  font-size: 1.125rem;
+}
+.item p {
+  max-width: 65ch;
+  color: var(--text-secondary);
+}
+.item strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.item cite {
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}

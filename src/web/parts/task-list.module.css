@@ -1,0 +1,30 @@
+.tasks {
+  display: grid;
+  gap: 0.25rem;
+}
+.tasks h2 {
+  font-size: 1.125rem;
+}
+.tasks h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.tasks p {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+.tasks li {
+  display: grid;
+  justify-items: start;
+  gap: 0.125rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.actions > :only-child {
+  margin-left: -0.8125rem;
+}

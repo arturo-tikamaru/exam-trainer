@@ -1,0 +1,33 @@
+.summary {
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+}
+.summary > p {
+  color: var(--text-secondary);
+}
+.summary h1 {
+  font-size: 3.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.summary small {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+.summary dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 1rem 0 0;
+}
+.summary dt {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.summary dd {
+  margin: 0;
+  font: 600 1.375rem var(--font-display);
+  font-variant-numeric: tabular-nums;
+}

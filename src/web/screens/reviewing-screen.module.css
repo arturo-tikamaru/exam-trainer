@@ -1,0 +1,28 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24rem;
+  min-height: 100dvh;
+}
+.results {
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 2.5rem;
+}
+.questions {
+  width: 100%;
+  display: grid;
+  gap: 2rem;
+}
+@media (max-width: 64rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .results {
+    padding: 2rem 1rem;
+  }
+}

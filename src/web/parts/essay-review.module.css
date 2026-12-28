@@ -1,0 +1,29 @@
+.essay {
+  display: grid;
+  gap: 0.875rem;
+  width: 100%;
+}
+.essay ul {
+  display: grid;
+  gap: 0.5rem;
+}
+.essay li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.essay span {
+  color: var(--success);
+  font-weight: 500;
+}
+.essay li[data-covered='false'] span {
+  color: var(--danger);
+}
+.essay blockquote {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,40 @@
+.page {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 46rem);
+  gap: 1rem;
+}
+@media (max-width: 60rem) {
+  .page {
+    max-width: 42rem;
+    padding: 2rem 1rem;
+  }
+}
+.page h1 {
+  font-size: 2rem;
+}
+.page > ul h2 {
+  font-size: 1.125rem;
+}
+.page > p,
+.page > ul p {
+  color: var(--text-secondary);
+}
+.page > ul {
+  margin-top: 1rem;
+}
+.page > ul > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+}
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}

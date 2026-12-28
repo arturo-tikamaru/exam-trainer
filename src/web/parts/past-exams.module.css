@@ -1,0 +1,43 @@
+.panel {
+  display: grid;
+  gap: 0.75rem;
+}
+.panel h2 {
+  font-size: 1.125rem;
+}
+.panel p {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+.panel button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.panel button:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.panel strong {
+  display: block;
+  font-weight: 500;
+}
+.panel small {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.panel b {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,33 @@
+.panel {
+  width: 100%;
+  min-height: 100dvh;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 2.5rem;
+}
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.top time,
+.top strong {
+  font: 600 1.375rem/2.25rem var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.question {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.5rem;
+}
+.question > div {
+  width: 100%;
+}
+.question h1 {
+  font-size: 1.625rem;
+}

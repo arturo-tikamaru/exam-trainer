@@ -1,0 +1,37 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) minmax(0, 20rem);
+  justify-content: center;
+  gap: 4rem;
+  padding: 2.5rem 2rem;
+}
+.side {
+  align-self: start;
+  display: grid;
+  gap: 2rem;
+  padding-top: 0.5rem;
+}
+.form {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  align-content: start;
+}
+.form > div {
+  width: 100%;
+}
+.form h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.form h2 {
+  font-size: 1.125rem;
+  margin-top: 1rem;
+}
+@media (max-width: 60rem) {
+  .page {
+    grid-template-columns: minmax(0, 40rem);
+    gap: 3rem;
+    padding: 2rem 1rem;
+  }
+}

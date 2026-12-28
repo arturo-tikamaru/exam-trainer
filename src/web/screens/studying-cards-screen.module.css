@@ -1,0 +1,41 @@
+.page {
+  min-height: 100dvh;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.5rem;
+}
+.page header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text-secondary);
+}
+.page article {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.page h1 {
+  font-size: 1.75rem;
+}
+.page article p {
+  font-size: 1.25rem;
+}
+.page cite {
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.page footer {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}

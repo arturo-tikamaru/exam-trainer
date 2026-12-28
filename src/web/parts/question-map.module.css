@@ -1,0 +1,35 @@
+.map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.map button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font: 500 0.9375rem var(--font-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.map button:hover {
+  background: var(--surface-muted);
+}
+.map button[data-answered='true'] {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--foreground);
+}
+.map button[aria-current='step'] {
+  box-shadow: 0 0 0 2px var(--link-accent);
+  border-color: transparent;
+  color: var(--foreground);
+}
+@media (pointer: coarse) {
+  .map button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}

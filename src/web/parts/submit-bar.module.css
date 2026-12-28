@@ -1,0 +1,19 @@
+.bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  background: var(--background);
+  border-top: 1px solid var(--border);
+}
+.confirm {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.confirm > span {
+  color: var(--text-secondary);
+}
