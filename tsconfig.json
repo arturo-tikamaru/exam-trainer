@@ -22,5 +22,5 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true
   },
-  "include": ["src", "scripts", "release-site/src", "*.ts"]
+  "include": ["src", "scripts", "*.ts"]
 }

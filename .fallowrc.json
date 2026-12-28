@@ -15,13 +15,8 @@
         "files": ["src/web/parts/**", "src/web/screens/**", "src/web/*.ts"],
         "maxCrap": 100,
         "reason": "Covered by the browser walkthrough, which fallow cannot see"
-      },
-      {
-        "files": ["release-site/src/index.ts"],
-        "maxCrap": 100,
-        "reason": "Checked with real requests after each deploy"
       }
     ]
   },
-  "entry": ["scripts/release.ts", "release-site/src/index.ts"]
+  "entry": ["scripts/release.ts"]
 }
