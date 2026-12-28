@@ -16,7 +16,7 @@ public sealed class StudyNotesTests : IDisposable
 
     public StudyNotesTests()
     {
-        var settings = new AppSettings(folder, "obscura", "claude", 5318, new("https://example.com/"), "");
+        var settings = new AppSettings(folder, "obscura", "claude", 5318, new("https://example.com/"));
         var subjectFolder = settings.NotesOf(Subject.CetaceanBiology);
         Directory.CreateDirectory(subjectFolder);
         File.WriteAllText(

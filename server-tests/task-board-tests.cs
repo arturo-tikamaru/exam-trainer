@@ -11,7 +11,7 @@ public sealed class TaskBoardTests : IDisposable
     private readonly string folder = Directory.CreateTempSubdirectory("tasks-").FullName;
     private readonly AppSettings settings;
 
-    public TaskBoardTests() => settings = new(folder, "obscura", "claude", 5318, new("https://example.com/"), "");
+    public TaskBoardTests() => settings = new(folder, "obscura", "claude", 5318, new("https://example.com/"));
 
     public void Dispose() => Directory.Delete(folder, recursive: true);
 

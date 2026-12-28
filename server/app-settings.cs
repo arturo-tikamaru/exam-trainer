@@ -5,8 +5,7 @@ public sealed record AppSettings(
     string ObscuraPath,
     string ClaudePath,
     int Port,
-    Uri UpdatesAddress,
-    string UpdatesKey
+    Uri UpdatesAddress
 )
 {
     private const int DefaultPort = 5318;
@@ -18,7 +17,6 @@ public sealed record AppSettings(
         var suffix = OperatingSystem.IsWindows() ? ".exe" : "";
         var ownClaude = Path.Combine(folder, "claude", $"claude{suffix}");
         var installedClaude = Path.Combine(home, ".local", "bin", $"claude{suffix}");
-        var updatesKey = Path.Combine(folder, "updates-key.txt");
         return new(
             Path.GetFullPath(Read("STUDY_DIR") ?? Path.Combine(folder, "study-data")),
             Path.GetFullPath(
@@ -28,8 +26,7 @@ public sealed record AppSettings(
                 ?? Array.Find([ownClaude, installedClaude], File.Exists)
                 ?? "claude",
             int.TryParse(Read("STUDY_PORT"), out var port) ? port : DefaultPort,
-            new(Read("UPDATES_URL") ?? "https://exam-trainer.tikamaru.com/"),
-            File.Exists(updatesKey) ? File.ReadAllText(updatesKey).Trim() : ""
+            new(Read("UPDATES_URL") ?? "https://github.com/arturo-tikamaru/exam-trainer/releases/")
         );
     }
 

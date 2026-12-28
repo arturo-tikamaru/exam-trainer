@@ -13,7 +13,7 @@ public sealed class ActivityLogTests : IDisposable
 
     public ActivityLogTests() =>
         log = new(
-            new AppSettings(folder, "obscura", "claude", 5318, new("https://example.com/"), ""),
+            new AppSettings(folder, "obscura", "claude", 5318, new("https://example.com/")),
             TimeProvider.System
         );
 

@@ -15,7 +15,7 @@ public sealed class TopicTests : IDisposable
 
     public TopicTests()
     {
-        settings = new(folder, "obscura", "claude", 5318, new("https://example.com/"), "");
+        settings = new(folder, "obscura", "claude", 5318, new("https://example.com/"));
         var subject = Directory.CreateDirectory(settings.NotesOf(Subject.CetaceanBiology)).FullName;
         File.WriteAllText(Path.Combine(subject, "apuntes.txt"), $"Portada\nTema 1\n{First}\nTema 2\n{Second}\nTema 1\n");
         File.WriteAllText(Path.Combine(subject, "extra.txt"), "todo este archivo es del segundo tema");

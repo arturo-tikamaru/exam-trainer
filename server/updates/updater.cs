@@ -8,6 +8,7 @@ namespace ExamTrainer.Updates;
 public sealed class Updater(AppSettings settings, HttpClient http, ActivityLog log)
 {
     public const string RestartCommand = "after-update";
+    private const string Latest = "latest/download/latest.json";
     private static readonly TimeSpan SearchLimit = TimeSpan.FromSeconds(10);
     private static readonly Version Current =
         Assembly.GetExecutingAssembly().GetName().Version ?? new();
@@ -22,7 +23,10 @@ public sealed class Updater(AppSettings settings, HttpClient http, ActivityLog l
             return false;
         try
         {
-            var package = await DownloadAsync(release.File, cancellation);
+            var package = await DownloadAsync(
+                $"download/v{release.Version}/{release.File}",
+                cancellation
+            );
             if (!release.Matches(package))
             {
                 log.Error("update", $"{release.File} does not match its signature");
@@ -46,8 +50,8 @@ public sealed class Updater(AppSettings settings, HttpClient http, ActivityLog l
         limit.CancelAfter(SearchLimit);
         try
         {
-            var manifest = await DownloadAsync("latest.json", limit.Token);
-            var signature = await DownloadAsync("latest.json.sig", limit.Token);
+            var manifest = await DownloadAsync(Latest, limit.Token);
+            var signature = await DownloadAsync($"{Latest}.sig", limit.Token);
             var release = Release.Verify(manifest, signature, Release.PublicKey);
             if (release is null)
                 log.Error("update", "The signature of latest.json is not valid");
@@ -74,12 +78,6 @@ public sealed class Updater(AppSettings settings, HttpClient http, ActivityLog l
         File.Move(draft, program);
     }
 
-    private async Task<byte[]> DownloadAsync(string file, CancellationToken cancellation)
-    {
-        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(settings.UpdatesAddress, file));
-        request.Headers.Add("x-updates-key", settings.UpdatesKey);
-        using var response = await http.SendAsync(request, cancellation);
-        response.EnsureSuccessStatusCode();
-        return await response.Content.ReadAsByteArrayAsync(cancellation);
-    }
+    private Task<byte[]> DownloadAsync(string file, CancellationToken cancellation) =>
+        http.GetByteArrayAsync(new Uri(settings.UpdatesAddress, file), cancellation);
 }

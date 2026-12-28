@@ -10,7 +10,7 @@ namespace ExamTrainer.Tests;
 public class LimitsTests
 {
     private const string Host = "127.0.0.1:5318";
-    private static readonly AppSettings Settings = new("study", "obscura", "claude", 5318, new("https://example.com/"), "");
+    private static readonly AppSettings Settings = new("study", "obscura", "claude", 5318, new("https://example.com/"));
 
     [Theory]
     [InlineData("file:///etc/hosts")]

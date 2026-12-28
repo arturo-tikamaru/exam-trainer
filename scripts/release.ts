@@ -6,10 +6,9 @@ import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { z } from 'zod'
 
-const maxCloudflareBytes = 26_214_400
 const { dirname } = import.meta
 const root = path.join(dirname, '..')
-const site = path.join(root, 'release-site', 'public')
+const signed = path.join(root, 'dist', 'signed')
 const buildFolder = path.join(root, 'dist', 'release')
 
 const { version } = z
@@ -25,15 +24,14 @@ execFileSync(
 )
 const extension = runtime.startsWith('win') ? '.exe' : ''
 const program = gzipSync(readFileSync(path.join(buildFolder, `exam-trainer${extension}`)))
-if (program.length > maxCloudflareBytes) throw new Error('Cloudflare only takes files up to 25 MiB')
 
 const file = `exam-trainer-${version}${extension}.gz`
 const sha256 = createHash('sha256').update(program).digest('hex')
 const manifest = Buffer.from(JSON.stringify({ version, file, sha256 }))
 const key = readFileSync(path.join(homedir(), '.config/exam-trainer/release-key.pem'))
 
-rmSync(site, { recursive: true, force: true })
-mkdirSync(site, { recursive: true })
-writeFileSync(path.join(site, file), program)
-writeFileSync(path.join(site, 'latest.json'), manifest)
-writeFileSync(path.join(site, 'latest.json.sig'), sign('sha256', manifest, key))
+rmSync(signed, { recursive: true, force: true })
+mkdirSync(signed, { recursive: true })
+writeFileSync(path.join(signed, file), program)
+writeFileSync(path.join(signed, 'latest.json'), manifest)
+writeFileSync(path.join(signed, 'latest.json.sig'), sign('sha256', manifest, key))
