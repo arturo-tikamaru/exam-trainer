@@ -1,0 +1,8 @@
+nodeVersion: 24.24.0
+engineStrict: true
+allowBuilds:
+  esbuild: true
+strictPeerDependencies: false
+autoInstallPeers: false
+verifyDepsBeforeRun: install
+resolutionMode: highest

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.agents/
+.pi/
+.stryker-tmp/
+reports/
+.claude/*
+.fallow/
+study-data/
+.tools/
+bin/
+obj/
+release-site/public/

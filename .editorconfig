@@ -1,0 +1,6 @@
+root = true
+
+[*.cs]
+indent_size = 4
+max_line_length = 100
+dotnet_diagnostic.CA1859.severity = none
