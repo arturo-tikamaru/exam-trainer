@@ -14,13 +14,16 @@ public static class TaskMachine
         (session, happened) switch
         {
             (Choosing, ExamRequested { Request: var asked })
-                when topicsOf(asked.Subject) is var topics && topics is not { IsEmpty: true } =>
+                when Narrow(topicsOf(asked.Subject), asked.Topics) is var topics && topics is not { IsEmpty: true } =>
                 new Generating(asked with { Topics = topics }, 1),
             (ChoosingCards, CardsRequested { Subject: var subject })
                 when topicsOf(subject) is var topics && topics is not { IsEmpty: true } =>
                 new GeneratingCards(subject, 1, topics),
             _ => null,
         };
+
+    private static ImmutableArray<string>? Narrow(ImmutableArray<string>? chosen, ImmutableArray<string>? asked) =>
+        chosen is { } allowed && asked is { } wanted ? wanted.RemoveAll(id => !allowed.Contains(id)) : asked ?? chosen;
 
     public static StudyState Retry(StudyState state) =>
         state switch

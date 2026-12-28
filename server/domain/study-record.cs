@@ -22,7 +22,7 @@ public sealed record RecordSummary(
     {
         var (exam, _, mode, _) = record.Review;
         var result = record.Review.Result;
-        var hasMistakes = result.Total < result.Maximum;
+        var hasMistakes = result.Total < result.Maximum || record.Review.Guesses is not null;
         return new(record.Id, record.FinishedAt, mode, exam.Subject, result.OutOfTen, hasMistakes);
     }
 }
@@ -36,5 +36,6 @@ public sealed record SessionView(
     IReadOnlyList<DeckSummary> Decks,
     IReadOnlyList<Ticket> Tickets,
     IReadOnlyList<TaskSummary> Tasks,
-    IReadOnlyList<TopicChoice> Topics
+    IReadOnlyList<TopicChoice> Topics,
+    Today? Today
 );

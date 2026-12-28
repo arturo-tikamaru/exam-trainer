@@ -28,6 +28,8 @@ public static class Samples
         ]
     );
 
+    public static readonly ImmutableDictionary<string, Answer> NoAnswers = ImmutableDictionary<string, Answer>.Empty;
+
     public static readonly Ticket Ticket = new(
         "t1",
         Now,

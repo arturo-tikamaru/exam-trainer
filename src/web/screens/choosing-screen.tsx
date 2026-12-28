@@ -6,6 +6,7 @@ import { ExamChoices } from '../parts/exam-choices.tsx'
 import { PastExams } from '../parts/past-exams.tsx'
 import { SectionNav } from '../parts/section-nav.tsx'
 import { TaskList } from '../parts/task-list.tsx'
+import { TodayList } from '../parts/today-list.tsx'
 import { TopicPicker } from '../parts/topic-picker.tsx'
 import { UpdateNotice } from '../parts/update-notice.tsx'
 import styles from './choosing-screen.module.css'
@@ -13,7 +14,7 @@ import { hasNoTopics } from '../topic-copy.ts'
 import type { ScreenProps } from './screen-props.ts'
 
 export const ChoosingScreen = ({
-  view: { records, tasks, topics },
+  view: { records, tasks, topics, today },
   send,
   request: post,
 }: ScreenProps<'choosing'>): ReactElement => {
@@ -49,6 +50,14 @@ export const ChoosingScreen = ({
           </Button>
         </section>
         <aside className={styles.side}>
+          {today === null ? null : (
+            <TodayList
+              today={today}
+              isBusy={tasks.some(({ job }) => job.kind === 'exam')}
+              send={send}
+              request={post}
+            />
+          )}
           <TaskList tasks={tasks} topics={topics} request={post} />
           <PastExams
             records={records}

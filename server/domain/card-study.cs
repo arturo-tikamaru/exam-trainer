@@ -2,6 +2,7 @@ namespace ExamTrainer.Domain;
 
 public static class CardStudy
 {
+    private const int FinalReviewDays = 2;
     private static readonly int[] DaysByStreak = [0, 1, 3, 7];
 
     public static StudyingCards Open(DeckOpened opened) =>
@@ -15,12 +16,18 @@ public static class CardStudy
             _ => state,
         };
 
-    public static Card Schedule(Card card, bool isKnown, DateTimeOffset now)
+    public static Card Schedule(Card card, bool isKnown, DateTimeOffset now, DateTimeOffset examDay)
     {
         var streak = isKnown ? card.Streak + 1 : 0;
         var days = DaysByStreak[Math.Min(streak, DaysByStreak.Length - 1)];
-        return card with { Streak = streak, DueAt = now.AddDays(days) };
+        var next = DayOf(now, examDay).AddDays(days);
+        var finalReview = examDay.AddDays(-FinalReviewDays);
+        var isSkippingFinalReview = now < finalReview && next > finalReview;
+        return card with { Streak = streak, DueAt = isSkippingFinalReview ? finalReview : next };
     }
+
+    private static DateTimeOffset DayOf(DateTimeOffset moment, DateTimeOffset examDay) =>
+        new(moment.ToOffset(examDay.Offset).Date, examDay.Offset);
 
     private static StudyState Grade(StudyingCards state, bool isKnown)
     {

@@ -12,5 +12,12 @@ export const examResultSchema = z.object({
   outOfTen: z.number(),
 })
 
+export const guessResultSchema = z.object({
+  correct: z.int(),
+  wrong: z.int(),
+  points: z.number(),
+})
+
+export type GuessResult = z.infer<typeof guessResultSchema>
 export type QuestionResult = z.infer<typeof questionResultSchema>
 export type ExamResult = z.infer<typeof examResultSchema>

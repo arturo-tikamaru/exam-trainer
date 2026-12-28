@@ -17,3 +17,12 @@
 .confirm > span {
   color: var(--text-secondary);
 }
+.next {
+  display: flex;
+  gap: 0.5rem;
+}
+@media (max-width: 30rem) {
+  .next {
+    flex-direction: column;
+  }
+}

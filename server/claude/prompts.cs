@@ -32,8 +32,9 @@ public static class Prompts
                 : "Reparte las preguntas entre todos los temas que entran y da algo más de peso a los que falló antes.";
         return $$"""
             Prepara un examen con {{WithSpares(plan.Choices)}} preguntas de test (choices) y {{WithSpares(plan.Essays)}} de desarrollo (essays).
-            Lee plan.md entero y busca en los .txt lo que te falte. En la carpeta past-exams están sus exámenes anteriores en JSON: mira qué falló y no repitas las mismas preguntas.
+            Lee plan.md entero y busca en los .txt lo que te falte. En la carpeta past-exams están sus exámenes anteriores en JSON: mira qué falló y no repitas las mismas preguntas. Las preguntas cuyo id está en unsure las contestó dudando: cuentan como falladas aunque acertara.
             {{focus}}
+            {{(plan.HasPractical ? $"Exactamente {plan.Images} preguntas son prácticas y llevan image: situar zonas y servidumbres sobre una foto o un perfil, diciendo qué suelo es urbano y cuál no. Las demás son de teoría, como las del examen real, y van sin image." : "")}}
             Al menos {{plan.Images}} preguntas deben llevar imagen: elígela en images/catalog.md, míralas con Read y pon su nombre de archivo en image. La pregunta tiene que necesitar la imagen, y la respuesta no puede leerse en sus rótulos ni en el enunciado. No nombres el archivo ni digas lo que la imagen no enseña.
             Test: cuatro opciones de longitud parecida, una sola correcta, y la posición de la correcta repartida al azar. Nada de "todas las anteriores". La explicación, en una o dos frases, dice por qué es esa.
             Desarrollo: preguntas como las del examen real, con 4 a 8 puntos clave que debería incluir la respuesta. Cada punto lleva en quote su propia frase literal de los .txt que lo demuestra: el punto dice lo que dice esa frase y nada más. El punto sin cita se descarta.
@@ -79,7 +80,7 @@ public static class Prompts
 
     public static string ForCards(ImmutableArray<string> existing, string material) =>
         $$"""
-        Prepara {{CardsPerRequest}} tarjetas para memorizar conceptos. Lee plan.md entero y, de los demás archivos, lo que necesites. En past-exams están sus exámenes en JSON: empieza por lo que falló.
+        Prepara {{CardsPerRequest}} tarjetas para memorizar conceptos. Lee plan.md entero y, de los demás archivos, lo que necesites. En past-exams están sus exámenes en JSON: empieza por lo que falló y por las preguntas cuyo id está en unsure, que contestó dudando.
         En front pon una pregunta corta sobre un solo dato o concepto. En back, la respuesta en una o dos frases. Unas 5 tarjetas deben llevar en image el nombre de una imagen de images/catalog.md que haga falta para contestar y cuyos rótulos no den la respuesta: mírala antes con Read.
         No repitas estas: {{JsonSerializer.Serialize(existing, JsonContext.Default.ImmutableArrayString)}}
         {{material}}

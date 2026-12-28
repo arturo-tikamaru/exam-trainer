@@ -8,6 +8,7 @@ namespace ExamTrainer.Domain;
 [JsonDerivedType(typeof(ExamStarted), "exam-started")]
 [JsonDerivedType(typeof(AnswerGiven), "answer-given")]
 [JsonDerivedType(typeof(AnswerCleared), "answer-cleared")]
+[JsonDerivedType(typeof(AnswerRated), "answer-rated")]
 [JsonDerivedType(typeof(QuestionOpened), "question-opened")]
 [JsonDerivedType(typeof(ExamSubmitted), "exam-submitted")]
 [JsonDerivedType(typeof(Closed), "closed")]
@@ -31,6 +32,8 @@ public sealed record ExamStarted : StudyEvent;
 public sealed record AnswerGiven(string QuestionId, Answer Answer) : StudyEvent;
 
 public sealed record AnswerCleared(string QuestionId) : StudyEvent;
+
+public sealed record AnswerRated(string QuestionId, bool IsUnsure) : StudyEvent;
 
 public sealed record QuestionOpened(int Position) : StudyEvent;
 

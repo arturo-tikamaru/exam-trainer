@@ -1,13 +1,14 @@
 import { useState, type ReactElement } from 'react'
 import { Button } from '../components/arc/button/button.tsx'
 import { DoubtChat } from '../parts/doubt-chat.tsx'
+import { GuessAdvice } from '../parts/guess-advice.tsx'
 import { QuestionReview } from '../parts/question-review.tsx'
 import { ScoreSummary } from '../parts/score-summary.tsx'
 import styles from './reviewing-screen.module.css'
 import type { ScreenProps } from './screen-props.ts'
 
 export const ReviewingScreen = ({
-  state: { exam, answers, grades, result },
+  state: { exam, answers, grades, result, unsure, guesses },
   view,
   send,
   request,
@@ -19,6 +20,7 @@ export const ReviewingScreen = ({
     <div className={styles.page}>
       <main className={styles.results}>
         <ScoreSummary result={result} title={exam.title} />
+        {guesses === null ? null : <GuessAdvice guesses={guesses} />}
         <ol className={styles.questions}>
           {result.questions.map((questionResult, index) => {
             const reviewed = exam.questions.at(index)
@@ -29,6 +31,7 @@ export const ReviewingScreen = ({
                 question={reviewed}
                 subject={exam.subject}
                 answer={answers[reviewed.id]}
+                isUnsure={unsure.includes(reviewed.id)}
                 result={questionResult}
                 grade={grades.find(({ questionId }) => questionId === reviewed.id)}
                 onAsk={() => {

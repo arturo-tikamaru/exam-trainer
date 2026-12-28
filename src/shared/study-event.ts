@@ -5,6 +5,7 @@ export type StudyEvent =
   | { readonly type: 'exam-started' }
   | { readonly type: 'answer-given'; readonly questionId: string; readonly answer: number | string }
   | { readonly type: 'answer-cleared'; readonly questionId: string }
+  | { readonly type: 'answer-rated'; readonly questionId: string; readonly isUnsure: boolean }
   | { readonly type: 'question-opened'; readonly position: number }
   | { readonly type: 'exam-submitted' }
   | { readonly type: 'closed' }

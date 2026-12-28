@@ -18,9 +18,10 @@ public sealed class StudyArchive(
         StudyState state,
         ImmutableArray<Doubt> doubts,
         IReadOnlyList<TaskSummary> tasks,
-        IReadOnlyList<TopicChoice> topics
+        IReadOnlyList<TopicChoice> topics,
+        Today? today
     ) =>
-        new(state, doubts, records.Summaries, decks.Summaries, tickets.All, tasks, topics);
+        new(state, doubts, records.Summaries, decks.Summaries, tickets.All, tasks, topics, today);
 
     public StudyRecord? Open(string id) => records.Find(id) is { } found ? record = found : null;
 

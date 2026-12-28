@@ -3,19 +3,6 @@ using System.Text.Json.Serialization;
 
 namespace ExamTrainer.Domain;
 
-[JsonConverter(typeof(JsonStringEnumConverter<FailureReason>))]
-public enum FailureReason
-{
-    [JsonStringEnumMemberName("claude-missing")] ClaudeMissing,
-    [JsonStringEnumMemberName("notes-missing")] NotesMissing,
-    [JsonStringEnumMemberName("signed-out")] SignedOut,
-    [JsonStringEnumMemberName("limit-reached")] LimitReached,
-    [JsonStringEnumMemberName("timed-out")] TimedOut,
-    [JsonStringEnumMemberName("offline")] Offline,
-    [JsonStringEnumMemberName("invalid-draft")] InvalidDraft,
-    [JsonStringEnumMemberName("unexpected")] Unexpected,
-}
-
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "name")]
 [JsonDerivedType(typeof(Choosing), "choosing")]
 [JsonDerivedType(typeof(Generating), "generating")]
@@ -45,7 +32,10 @@ public abstract record Taking(
     Exam Exam,
     ImmutableDictionary<string, Answer> Answers,
     int Position
-) : StudyState;
+) : StudyState
+{
+    public ImmutableHashSet<string>? Unsure { get; init; }
+}
 
 public sealed record Answering(
     Exam Exam,
@@ -64,7 +54,10 @@ public sealed record Grading(
     Exam Exam,
     ImmutableDictionary<string, Answer> Answers,
     ExamMode Mode
-) : StudyState;
+) : StudyState
+{
+    public ImmutableHashSet<string>? Unsure { get; init; }
+}
 
 public sealed record Reviewing(
     Exam Exam,
@@ -73,7 +66,11 @@ public sealed record Reviewing(
     ImmutableArray<EssayGrade> Grades
 ) : StudyState
 {
+    public ImmutableHashSet<string>? Unsure { get; init; }
+
     public ExamResult Result => ExamResult.Of(Exam, Answers, Grades);
+
+    public GuessResult? Guesses => GuessResult.Of(Exam, Answers, Unsure ?? []);
 }
 
 public sealed record ChoosingCards : StudyState;

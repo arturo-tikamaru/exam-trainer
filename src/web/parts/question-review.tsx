@@ -20,6 +20,7 @@ export const QuestionReview = ({
   question,
   subject,
   answer,
+  isUnsure,
   result: { outcome, points },
   grade,
   onAsk,
@@ -28,6 +29,7 @@ export const QuestionReview = ({
   readonly question: Question
   readonly subject: Subject
   readonly answer: number | string | undefined
+  readonly isUnsure: boolean
   readonly result: QuestionResult
   readonly grade: EssayGrade | undefined
   readonly onAsk: () => void
@@ -37,7 +39,10 @@ export const QuestionReview = ({
       {number}. {question.prompt}
     </h2>
     <StudyImage subject={subject} name={question.image} />
-    <Badge tone={outcomeBadges[outcome].tone}>{outcomeBadges[outcome].label}</Badge>
+    <div className={styles.badges}>
+      <Badge tone={outcomeBadges[outcome].tone}>{outcomeBadges[outcome].label}</Badge>
+      {isUnsure ? <Badge tone="warning">Con dudas, repásala</Badge> : null}
+    </div>
     {question.kind === 'essay' ? (
       <EssayReview
         question={question}

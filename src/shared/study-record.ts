@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { sourceSchema, subjectSchema } from './exam-schema.ts'
 import { studyStateSchema } from './study-state.ts'
 import { taskSchema } from './task-schema.ts'
-import { topicChoiceSchema } from './topic-schema.ts'
+import { topicChoiceSchema, topicOptionSchema } from './topic-schema.ts'
 import { ticketSchema } from './ticket-schema.ts'
 
 const doubtSchema = z.object({
@@ -31,6 +31,8 @@ const recordSummarySchema = z.object({
   hasMistakes: z.boolean(),
 })
 
+const decksSchema = z.array(z.object({ subject: subjectSchema, total: z.int(), due: z.int() }))
+
 export const sessionViewSchema = z.object({
   state: studyStateSchema,
   doubts: z.array(doubtSchema),
@@ -38,9 +40,16 @@ export const sessionViewSchema = z.object({
   tickets: z.array(ticketSchema),
   tasks: z.array(taskSchema),
   topics: z.array(topicChoiceSchema),
-  decks: z.array(z.object({ subject: subjectSchema, total: z.int(), due: z.int() })),
+  decks: decksSchema,
+  today: z
+    .object({
+      exam: z.object({ subject: subjectSchema, topic: topicOptionSchema.nullable() }).nullable(),
+      decks: decksSchema,
+    })
+    .nullable(),
 })
 
 export type Doubt = z.infer<typeof doubtSchema>
 export type RecordSummary = z.infer<typeof recordSummarySchema>
+export type Today = NonNullable<z.infer<typeof sessionViewSchema>['today']>
 export type SessionView = z.infer<typeof sessionViewSchema>

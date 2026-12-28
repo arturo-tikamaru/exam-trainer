@@ -38,11 +38,8 @@ public sealed record ExamDraft(
             .Where(draft => draft.IsValid && isVerified(draft.Source, draft.Image))
             .Take(plan.Choices)
             .ToList();
-        var essays = Essays
-            .Select(draft => draft.Confirm(isVerified))
-            .OfType<EssayDraft>()
-            .Take(plan.Essays)
-            .ToList();
+        var confirmed = Essays.Select(draft => draft.Confirm(isVerified)).OfType<EssayDraft>();
+        var essays = (plan.HasPractical ? PracticalLast(confirmed, plan) : confirmed.Take(plan.Essays)).ToList();
         if (choices.Count < plan.Choices || essays.Count < plan.Essays)
             return null;
         var questions = choices
@@ -58,6 +55,13 @@ public sealed record ExamDraft(
             plan.ChoicePoints,
             [.. questions]
         );
+    }
+
+    private static IEnumerable<EssayDraft> PracticalLast(IEnumerable<EssayDraft> drafts, ExamBlueprint plan)
+    {
+        var byKind = drafts.ToLookup(draft => draft.Image is not null);
+        var practical = byKind[true].Take(plan.Images).ToList();
+        return byKind[false].Take(plan.Essays - practical.Count).Concat(practical);
     }
 
     private static string NewId() => Guid.NewGuid().ToString("N");

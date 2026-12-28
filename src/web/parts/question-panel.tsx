@@ -17,7 +17,7 @@ export const QuestionPanel = ({
   readonly send: StudyActions['send']
   readonly status: ReactNode
 }): ReactElement => {
-  const { exam, answers, position } = state
+  const { exam, answers, position, unsure } = state
   const [isSubmitting, setIsSubmitting] = useState(false)
   const question = exam.questions.at(position)
   const open = (next: number): void => {
@@ -56,7 +56,12 @@ export const QuestionPanel = ({
         onBack={() => {
           open(position - 1)
         }}
-        onNext={() => {
+        canDoubt={question.kind === 'choice'}
+        isAnswered={question.id in answers}
+        unsureCount={unsure.length}
+        onNext={(isUnsure) => {
+          if (question.kind === 'choice' && question.id in answers)
+            send({ type: 'answer-rated', questionId: question.id, isUnsure })
           if (isLast) setIsSubmitting(true)
           else open(position + 1)
         }}

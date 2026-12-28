@@ -24,6 +24,11 @@ public sealed class RecordStore
     public IReadOnlyList<RecordSummary> Summaries =>
         [.. records.Values.OrderByDescending(record => record.FinishedAt).Select(RecordSummary.Of)];
 
+    public IEnumerable<StudyRecord> Of(Subject subject) =>
+        records
+            .Values.Where(record => record.Review.Exam.Subject == subject)
+            .OrderByDescending(record => record.FinishedAt);
+
     public StudyRecord? Find(string id) => records.GetValueOrDefault(id);
 
     public StudyRecord? FindByQuestion(string questionId) =>

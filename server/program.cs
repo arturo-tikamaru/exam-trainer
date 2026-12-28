@@ -57,6 +57,7 @@ builder
     .AddSingleton<TopicStore>()
     .AddSingleton<TaskBoard>()
     .AddSingleton<TaskRequests>()
+    .AddSingleton<TodayPlan>()
     .AddSingleton<SessionWork>()
     .AddSingleton<StudySession>()
     .AddSingleton<DoubtDesk>()

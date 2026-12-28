@@ -10,7 +10,7 @@ export const subjects: Readonly<Record<Subject, SubjectInfo>> = {
   'coastal-planning': {
     examDate: '2027-01-07',
     examLabel: 'jueves 7 de enero',
-    composition: '12 preguntas abiertas',
+    composition: '4 de teoría y 2 prácticas',
   },
   'physical-oceanography': {
     examDate: '2027-01-08',

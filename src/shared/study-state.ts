@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { examResultSchema } from './exam-result.ts'
+import { examResultSchema, guessResultSchema } from './exam-result.ts'
 import { cardSchema } from './card-schema.ts'
 import {
   answersSchema,
@@ -10,7 +10,16 @@ import {
 } from './exam-schema.ts'
 import { ticketSchema } from './ticket-schema.ts'
 
-const taking = { exam: examSchema, answers: answersSchema, position: z.int().min(0) }
+const unsureSchema = z
+  .array(z.string())
+  .nullish()
+  .transform((ids) => ids ?? [])
+const taking = {
+  exam: examSchema,
+  answers: answersSchema,
+  position: z.int().min(0),
+  unsure: unsureSchema,
+}
 
 const activeStateSchema = z.discriminatedUnion('name', [
   z.object({ name: z.literal('choosing') }),
@@ -24,6 +33,8 @@ const activeStateSchema = z.discriminatedUnion('name', [
     answers: answersSchema,
     grades: z.array(essayGradeSchema),
     result: examResultSchema,
+    unsure: unsureSchema,
+    guesses: guessResultSchema.nullish().transform((guesses) => guesses ?? null),
   }),
   z.object({ name: z.literal('choosing-cards') }),
   z.object({ name: z.literal('browsing-tickets') }),

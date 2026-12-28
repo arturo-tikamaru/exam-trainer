@@ -12,13 +12,15 @@ public sealed record ExamBlueprint(
     private const int CoastalQuestionsPerImage = 3;
     private const int QuestionsPerImage = 5;
 
+    public bool HasPractical => Choices == 0;
+
     public int Images =>
-        Choices == 0
+        HasPractical
             ? (Essays + CoastalQuestionsPerImage - 1) / CoastalQuestionsPerImage
             : (Choices + Essays) / QuestionsPerImage;
 
     private const double OneThird = 1.0 / 3;
-    private const int CoastalQuestions = 12;
+    private const int CoastalQuestions = 6;
     private const double MaximumScore = 10;
 
     private static ExamBlueprint FullFor(Subject subject) =>

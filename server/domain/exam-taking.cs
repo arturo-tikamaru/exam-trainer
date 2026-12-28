@@ -22,7 +22,17 @@ public static class ExamTaking
                 {
                     Answers = state.Answers.SetItem(e.QuestionId, e.Answer),
                 },
-            AnswerCleared e => state with { Answers = state.Answers.Remove(e.QuestionId) },
+            AnswerCleared e => state with
+            {
+                Answers = state.Answers.Remove(e.QuestionId),
+                Unsure = state.Unsure?.Remove(e.QuestionId),
+            },
+            AnswerRated e when state.Answers.ContainsKey(e.QuestionId) => state with
+            {
+                Unsure = e.IsUnsure
+                    ? (state.Unsure ?? []).Add(e.QuestionId)
+                    : state.Unsure?.Remove(e.QuestionId),
+            },
             QuestionOpened e when e.Position >= 0 && e.Position < state.Exam.Questions.Length =>
                 state with
                 {
@@ -33,7 +43,7 @@ public static class ExamTaking
         };
 
     public static Reviewing Review(Grading grading, ImmutableArray<EssayGrade> grades) =>
-        new(grading.Exam, grading.Answers, grading.Mode, grades);
+        new(grading.Exam, grading.Answers, grading.Mode, grades) { Unsure = grading.Unsure };
 
     private static StudyState Submit(Taking state)
     {
@@ -41,7 +51,7 @@ public static class ExamTaking
         var hasEssayAnswer = state
             .Exam.Questions.OfType<EssayQuestion>()
             .Any(essay => state.Answers.ContainsKey(essay.Id));
-        var grading = new Grading(state.Exam, state.Answers, mode);
+        var grading = new Grading(state.Exam, state.Answers, mode) { Unsure = state.Unsure };
         return hasEssayAnswer ? grading : Review(grading, []);
     }
 }

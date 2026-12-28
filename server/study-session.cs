@@ -9,6 +9,7 @@ public sealed class StudySession(
     SessionWork work,
     TaskBoard board,
     TaskRequests requests,
+    TodayPlan today,
     SessionFile file,
     TimeProvider clock
 )
@@ -17,7 +18,7 @@ public sealed class StudySession(
     private StudyState state = file.Load();
     private ImmutableArray<Doubt> doubts = [];
 
-    public SessionView View => Read(() => archive.Show(state, doubts, board.Summaries, requests.Topics));
+    public SessionView View => Read(() => archive.Show(state, doubts, board.Summaries, requests.Topics, today.Show(board.Summaries)));
 
     public (StudyState State, ImmutableArray<Doubt> Doubts) Now => Read(() => (state, doubts));
 

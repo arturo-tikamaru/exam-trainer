@@ -50,9 +50,10 @@ public sealed class DeckStore(AppSettings settings, TimeProvider clock)
     public void Grade(Subject subject, string id, bool isKnown)
     {
         var now = clock.GetUtcNow();
+        var examDay = Subjects.ExamDayOf(subject);
         Change(
             subject,
-            cards => cards.ConvertAll(card => card.Id == id ? CardStudy.Schedule(card, isKnown, now) : card)
+            cards => cards.ConvertAll(card => card.Id == id ? CardStudy.Schedule(card, isKnown, now, examDay) : card)
         );
     }
 

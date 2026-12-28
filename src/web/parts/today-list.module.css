@@ -1,0 +1,27 @@
+.today {
+  display: grid;
+  gap: 0.25rem;
+}
+.today h2 {
+  font-size: 1.125rem;
+}
+.today p {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+.today li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.today strong {
+  display: block;
+  font-weight: 500;
+}
+.today small {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}

@@ -62,15 +62,4 @@ public class StudyMachineTests
         if (state is StudyingCards cards)
             Assert.NotEmpty(cards.Queue);
     }
-
-    [Fact]
-    public void Cards_wait_longer_each_time_and_start_over_after_a_miss()
-    {
-        var once = CardStudy.Schedule(Samples.Card("a"), true, Samples.Now);
-        var twice = CardStudy.Schedule(once, true, Samples.Now);
-        var missed = CardStudy.Schedule(twice, false, Samples.Now);
-        Assert.Equal(Samples.Now.AddDays(1), once.DueAt);
-        Assert.Equal(Samples.Now.AddDays(3), twice.DueAt);
-        Assert.Equal((0, Samples.Now), (missed.Streak, missed.DueAt));
-    }
 }

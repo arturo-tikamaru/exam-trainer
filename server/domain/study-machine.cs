@@ -19,7 +19,7 @@ public static class StudyMachine
             (Taking taking, _) => ExamTaking.Apply(taking, happened),
             (Grading grading, EssaysGraded e) => ExamTaking.Review(grading, e.Grades),
             (Grading grading, ClaudeFailed) => ExamTaking.Review(grading, []),
-            (ChoosingCards, DeckOpened { Cards.IsEmpty: false } e) => CardStudy.Open(e),
+            (Choosing or ChoosingCards, DeckOpened { Cards.IsEmpty: false } e) => CardStudy.Open(e),
             (StudyingCards studying, _) => CardStudy.Apply(studying, happened),
             _ => state,
         };
