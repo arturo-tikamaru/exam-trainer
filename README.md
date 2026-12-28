@@ -1,0 +1,35 @@
+# exam-trainer
+
+Aplicación de escritorio para preparar exámenes a partir de tus propios apuntes. Crea exámenes y
+tarjetas, los corrige y responde dudas con Claude Code, que se ejecuta con la cuenta de quien la usa.
+
+Un solo programa: servidor en C# (.NET 10) con la web de React dentro.
+
+## Qué no está aquí
+
+Los apuntes, los exámenes, las tarjetas y los registros viven en `study-data/`, que git ignora. La
+clave que firma las versiones está en `~/.config/exam-trainer/` y nunca entra en el repositorio.
+
+## Desarrollo
+
+Hace falta pnpm, el SDK de .NET de `global.json` en `.tools/dotnet` y
+[Obscura](https://github.com/h4ckf0r0day/obscura) en `.tools/obscura`.
+
+```sh
+pnpm install
+pnpm server   # servidor en 127.0.0.1:5318
+pnpm dev      # web en 127.0.0.1:5317
+pnpm check    # formato, lint, tipos, pruebas y fallow
+```
+
+Cada asignatura es una carpeta de `study-data/notes/` con los apuntes en `.txt`, un `plan.md` y un
+`topics.json` con los temas. Los estados de la aplicación están dibujados en `docs/states/`.
+
+## Publicar una versión
+
+`pnpm release` compila para Windows, comprime y firma en `release-site/public/`. La aplicación solo
+instala versiones cuya firma coincide con la clave pública de `server/updates/release.cs`.
+
+## Componentes de otros
+
+`src/web/components/arc/` es de [Arc UI](https://uiarc.dev), con licencia MIT.
