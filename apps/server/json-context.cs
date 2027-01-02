@@ -41,6 +41,8 @@ namespace ExamTrainer;
 [JsonSerializable(typeof(ImmutableDictionary<string, Sketch>))]
 [JsonSerializable(typeof(ImmutableDictionary<string, Diagram>))]
 [JsonSerializable(typeof(MaterialView))]
+[JsonSerializable(typeof(ImmutableList<QuestionOpinion>))]
+[JsonSerializable(typeof(ImmutableArray<OpinionToRead>))]
 [JsonSerializable(typeof(EssayGrade))]
 [JsonSerializable(typeof(Reply))]
 [JsonSerializable(typeof(PageNotes))]

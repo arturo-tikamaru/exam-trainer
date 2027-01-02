@@ -51,6 +51,13 @@ public interface ITopicStore
     void Choose(TopicsChosen chosen);
 }
 
+public interface IOpinionStore
+{
+    ImmutableList<QuestionOpinion> NewestFirst { get; }
+    void Save(QuestionOpinion opinion);
+    void Forget(string questionId);
+}
+
 public interface IMaterialImport
 {
     Task<int?> AddAsync(Stream zip, CancellationToken cancellation);

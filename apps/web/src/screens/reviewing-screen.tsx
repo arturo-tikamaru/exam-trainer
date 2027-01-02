@@ -2,6 +2,7 @@ import { useState, type ReactElement } from 'react'
 import { Button } from '../components/arc/button/button.tsx'
 import { DoubtChat } from '../parts/doubt-chat.tsx'
 import { GuessAdvice } from '../parts/guess-advice.tsx'
+import { OpinionForm } from '../parts/opinion-form.tsx'
 import { QuestionReview } from '../parts/question-review.tsx'
 import { ScoreSummary } from '../parts/score-summary.tsx'
 import styles from './reviewing-screen.module.css'
@@ -37,7 +38,13 @@ export const ReviewingScreen = ({
                 onAsk={() => {
                   setAsked(index)
                 }}
-              />
+              >
+                <OpinionForm
+                  questionId={reviewed.id}
+                  saved={view.opinions.find(({ questionId }) => questionId === reviewed.id)}
+                  send={send}
+                />
+              </QuestionReview>
             )
           })}
         </ol>

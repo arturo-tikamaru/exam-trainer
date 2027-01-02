@@ -8,6 +8,7 @@ public sealed class StudyArchive(
     IRecordStore records,
     IDeckStore decks,
     ITicketStore tickets,
+    IOpinionStore opinions,
     ActivityLog log,
     TimeProvider clock
 )
@@ -21,7 +22,7 @@ public sealed class StudyArchive(
         IReadOnlyList<TopicChoice> topics,
         Today? today
     ) =>
-        new(state, doubts, records.Summaries, decks.Summaries, tickets.All, tasks, topics, today);
+        new(state, doubts, records.Summaries, decks.Summaries, tickets.All, tasks, topics, opinions.NewestFirst, today);
 
     public StudyRecord? Open(string id) => records.Find(id) is { } found ? record = found : null;
 
@@ -45,6 +46,15 @@ public sealed class StudyArchive(
     {
         if (tickets.Find(id) is { ClosedAt: null } ticket)
             tickets.Save(ticket with { ClosedAt = clock.GetUtcNow() });
+    }
+
+    public void Judge(QuestionJudged judged)
+    {
+        if (records.FindByQuestion(judged.QuestionId) is { } found
+            && QuestionOpinion.From(judged, found.Review.Exam, clock.GetUtcNow()) is { } opinion)
+            opinions.Save(opinion);
+        else
+            opinions.Forget(judged.QuestionId);
     }
 
     public void Keep(StudyState before, StudyEvent happened, StudyState after)

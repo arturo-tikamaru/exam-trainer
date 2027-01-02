@@ -1,0 +1,24 @@
+.opinion {
+  width: 100%;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--surface-muted);
+}
+.opinion h3 {
+  font: 500 0.9375rem var(--font-body);
+}
+.opinion > div:first-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.opinion textarea {
+  min-height: 4.5rem;
+}
+:root .opinion.opinion button[aria-pressed='true'] {
+  border-color: var(--link-accent);
+  background: var(--accent-soft);
+  color: var(--link-accent);
+}

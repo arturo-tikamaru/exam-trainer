@@ -1,5 +1,6 @@
 import type { Answer } from './answer-schema.ts'
 import type { ExamRequest, Subject } from './exam-schema.ts'
+import type { Opinion } from './opinion-schema.ts'
 
 export type StudyEvent =
   | { readonly type: 'exam-requested'; readonly request: ExamRequest }
@@ -25,3 +26,9 @@ export type StudyEvent =
   | { readonly type: 'report-closed' }
   | { readonly type: 'report-left' }
   | { readonly type: 'tickets-visited' }
+  | {
+      readonly type: 'question-judged'
+      readonly questionId: string
+      readonly opinion: Opinion | null
+      readonly text: string
+    }

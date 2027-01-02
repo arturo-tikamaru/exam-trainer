@@ -77,6 +77,7 @@ public static class Samples
         new ReportLeft(),
         new ReportClosed(),
         new TicketsVisited(),
+        new QuestionJudged("c1", Opinion.Easy, ""),
     ];
 
     public static Card Card(string id) => new(id, "Pregunta", "Respuesta", Notes, 0, Now);

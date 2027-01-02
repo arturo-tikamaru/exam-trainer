@@ -23,6 +23,8 @@ public sealed class StudySession(
         lock (gate)
         {
             requests.Take(state, happened);
+            if (happened is QuestionJudged judged)
+                archive.Judge(judged);
             var (before, now) = (state, clock.GetUtcNow());
             state = StudyMachine.Apply(before, happened, now);
             if (state == before)

@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { essayOf, type Answer } from 'contract/answer-schema.ts'
 import type { QuestionResult } from 'contract/exam-result.ts'
 import type { EssayGrade, Question, Subject } from 'contract/exam-schema.ts'
@@ -25,6 +25,7 @@ export const QuestionReview = ({
   result,
   grade,
   onAsk,
+  children,
 }: {
   readonly number: number
   readonly question: Question
@@ -34,6 +35,7 @@ export const QuestionReview = ({
   readonly result: QuestionResult
   readonly grade: EssayGrade | undefined
   readonly onAsk: () => void
+  readonly children: ReactNode
 }): ReactElement => (
   <li className={styles.item}>
     <h2>
@@ -66,5 +68,6 @@ export const QuestionReview = ({
     <Button variant="secondary" size="sm" onClick={onAsk}>
       Preguntar sobre esta
     </Button>
+    {children}
   </li>
 )

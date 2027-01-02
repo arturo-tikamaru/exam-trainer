@@ -3,7 +3,7 @@ using ExamTrainer.Study.Domain;
 
 namespace ExamTrainer.Study.Infra;
 
-public sealed class StudyMaterial(IStudyNotes notes, IRecordStore records, IDeckStore decks, ITaskStore tasks)
+public sealed class StudyMaterial(IStudyNotes notes, IRecordStore records, IDeckStore decks, ITaskStore tasks, IOpinionStore opinions)
 {
     private const int LettersPerSitting = 4 * NoteParts.TargetLength;
 
@@ -13,15 +13,19 @@ public sealed class StudyMaterial(IStudyNotes notes, IRecordStore records, IDeck
         var notRepeated = prepared.IsEmpty
             ? ""
             : $"\nYa tiene preparadas estas preguntas, no las repitas:\n{string.Join('\n', prepared.Select(question => $"- {question.Prompt}"))}";
-        return ForFormat(request, prepared.Select(question => question.Source.Quote)) + notRepeated + NotMistakes(request.Subject) + PracticePrompts.ForExam(PracticeFor(request, prepared)) + Limit(request.Subject, request.Topics);
+        return ForFormat(request, prepared.Select(question => question.Source.Quote)) + notRepeated + NotMistakes(request.Subject) + OpinionPrompts.ForExam(OpinionsOn(request.Subject)) + PracticePrompts.ForExam(PracticeFor(request, prepared)) + Limit(request.Subject, request.Topics);
     }
 
     private Practice PracticeFor(ExamRequest request, ImmutableArray<Question> prepared)
     {
-        var practice = notes.PracticeOf(request.Subject);
+        var unwanted = OpinionsOn(request.Subject).Where(opinion => opinion.Opinion == Opinion.OutOfScope).Select(opinion => opinion.Image);
+        var practice = notes.PracticeOf(request.Subject).Without([.. unwanted.OfType<string>()]);
         var rotation = new PracticeRotation(practice, records.RecordsOf(request.Subject), prepared);
         return practice.Only(rotation.Pick(ExamBlueprint.For(request).Images, request.Format == ExamFormat.Mistakes));
     }
+
+    private IEnumerable<QuestionOpinion> OpinionsOn(Subject subject) =>
+        opinions.NewestFirst.Where(opinion => opinion.Subject == subject);
 
     private string NotMistakes(Subject subject) =>
         PracticePrompts.NotMistakes(

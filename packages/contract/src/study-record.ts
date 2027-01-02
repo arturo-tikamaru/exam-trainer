@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { sourceSchema, subjectSchema } from './exam-schema.ts'
+import { questionOpinionSchema } from './opinion-schema.ts'
 import { studyStateSchema } from './study-state.ts'
 import { taskSchema } from './task-schema.ts'
 import { topicChoiceSchema, topicOptionSchema } from './topic-schema.ts'
@@ -40,6 +41,7 @@ export const sessionViewSchema = z.object({
   tickets: z.array(ticketSchema),
   tasks: z.array(taskSchema),
   topics: z.array(topicChoiceSchema),
+  opinions: z.array(questionOpinionSchema),
   decks: decksSchema,
   today: z
     .object({

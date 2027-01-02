@@ -37,5 +37,6 @@ public sealed record SessionView(
     IReadOnlyList<Ticket> Tickets,
     IReadOnlyList<TaskSummary> Tasks,
     IReadOnlyList<TopicChoice> Topics,
+    IReadOnlyList<QuestionOpinion> Opinions,
     Today? Today
 );

@@ -24,6 +24,7 @@ namespace ExamTrainer.Study.Domain;
 [JsonDerivedType(typeof(ReportLeft), "report-left")]
 [JsonDerivedType(typeof(ReportClosed), "report-closed")]
 [JsonDerivedType(typeof(TicketsVisited), "tickets-visited")]
+[JsonDerivedType(typeof(QuestionJudged), "question-judged")]
 public abstract record StudyEvent;
 
 public sealed record ExamRequested(ExamRequest Request) : StudyEvent;
@@ -63,6 +64,8 @@ public sealed record ReportLeft : StudyEvent;
 public sealed record ReportClosed : StudyEvent;
 
 public sealed record TicketsVisited : StudyEvent;
+
+public sealed record QuestionJudged(string QuestionId, Opinion? Opinion, string Text) : StudyEvent;
 
 public sealed record TicketOpened(StudyState Paused, Ticket Ticket) : StudyEvent;
 

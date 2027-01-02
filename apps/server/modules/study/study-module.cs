@@ -10,6 +10,7 @@ public static class StudyModule
         services
             .AddSingleton<IStudyNotes, StudyNotes>()
             .AddSingleton<IMaterialImport, MaterialImport>()
+            .AddSingleton<IOpinionStore, OpinionStore>()
             .AddSingleton<IRecordStore, RecordStore>()
             .AddSingleton<IDeckStore, DeckStore>()
             .AddSingleton<ITicketStore, TicketStore>()

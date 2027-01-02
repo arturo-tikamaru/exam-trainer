@@ -17,6 +17,9 @@ public sealed record Practice(
     public bool IsOutdated(Question question) =>
         !IsEmpty && question is EssayQuestion { Image: not null, Sketch: null, Diagram: null };
 
+    public Practice Without(ImmutableArray<string> images) =>
+        new(Sketches.RemoveRange(images), Diagrams.RemoveRange(images));
+
     public Practice Only(ImmutableArray<string> images) =>
         new(
             Sketches.RemoveRange(Sketches.Keys.Except(images)),
