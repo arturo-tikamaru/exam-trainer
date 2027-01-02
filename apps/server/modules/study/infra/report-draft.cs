@@ -47,7 +47,13 @@ public sealed record ReportDraft(
         {
             (ChoiceQuestion, { IsValid: true } draft, _) when isVerified(draft.Source, draft.Image) =>
                 draft.ToQuestion(targetId),
-            (EssayQuestion essay, _, { } draft) => draft.Confirm(isVerified)?.ToQuestion(essay.Id, essay.Points),
+            (EssayQuestion essay, _, { } draft) when draft.Confirm(isVerified) is { } confirmed => confirmed.ToQuestion(
+                essay.Id,
+                essay.Points
+            ) with
+            {
+                Sketch = draft.Image == essay.Image ? essay.Sketch : null,
+            },
             _ => null,
         };
         var mustGrade =

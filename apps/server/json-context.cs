@@ -37,6 +37,8 @@ namespace ExamTrainer;
 [JsonSerializable(typeof(TicketRequest))]
 [JsonSerializable(typeof(Card))]
 [JsonSerializable(typeof(Answer))]
+[JsonSerializable(typeof(MarkedAnswer))]
+[JsonSerializable(typeof(ImmutableDictionary<string, Sketch>))]
 [JsonSerializable(typeof(EssayGrade))]
 [JsonSerializable(typeof(Reply))]
 [JsonSerializable(typeof(PageNotes))]

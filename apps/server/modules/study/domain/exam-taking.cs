@@ -48,10 +48,10 @@ public static class ExamTaking
     private static StudyState Submit(Taking state)
     {
         var mode = state is Practicing ? ExamMode.Practice : ExamMode.Mock;
-        var hasEssayAnswer = state
+        var hasText = state
             .Exam.Questions.OfType<EssayQuestion>()
-            .Any(essay => state.Answers.ContainsKey(essay.Id));
+            .Any(essay => state.Answers.GetValueOrDefault(essay.Id)?.HasText == true);
         var grading = new Grading(state.Exam, state.Answers, mode) { Unsure = state.Unsure };
-        return hasEssayAnswer ? grading : Review(grading, []);
+        return hasText ? grading : Review(grading, []);
     }
 }

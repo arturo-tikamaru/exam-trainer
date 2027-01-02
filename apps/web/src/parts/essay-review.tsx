@@ -4,14 +4,21 @@ import styles from './essay-review.module.css'
 
 const format = (value: number): string => value.toLocaleString('es', { maximumFractionDigits: 2 })
 
+const missingComment = (answer: string, isBlank: boolean): string => {
+  if (isBlank) return 'La dejaste en blanco.'
+  return answer.trim() === '' ? 'No escribiste la explicación.' : 'Sin corregir.'
+}
+
 export const EssayReview = ({
   question,
   answer,
+  isBlank,
   grade,
   points,
 }: {
   readonly question: EssayQuestion
-  readonly answer: string | undefined
+  readonly answer: string
+  readonly isBlank: boolean
   readonly grade: EssayGrade | undefined
   readonly points: number
 }): ReactElement => (
@@ -20,9 +27,9 @@ export const EssayReview = ({
       <strong>
         {format(points)} de {format(question.points)} puntos.
       </strong>{' '}
-      {grade?.comment ?? (answer === undefined ? 'La dejaste en blanco.' : 'Sin corregir.')}
+      {grade?.comment ?? missingComment(answer, isBlank)}
     </p>
-    {answer === undefined ? null : <blockquote>{answer}</blockquote>}
+    {answer === '' ? null : <blockquote>{answer}</blockquote>}
     <ul>
       {question.keyPoints.map((keyPoint, index) => {
         const isCovered = grade?.coveredKeyPoints.includes(index) ?? false

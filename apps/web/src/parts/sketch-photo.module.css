@@ -1,0 +1,38 @@
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  background: #222;
+  user-select: none;
+}
+.casing,
+.stroke {
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.casing {
+  stroke: #000;
+  stroke-opacity: 0.72;
+  stroke-width: 7px;
+}
+.stroke {
+  stroke-width: 3.5px;
+}
+.labels {
+  pointer-events: none;
+}
+.labels rect {
+  fill: #fff;
+  stroke: rgb(0 0 0 / 0.35);
+  stroke-width: 0.75px;
+}
+.labels circle {
+  stroke: rgb(0 0 0 / 0.55);
+  stroke-width: 1px;
+}
+.labels text {
+  fill: #161616;
+  font: 600 11.5px var(--font-body);
+}

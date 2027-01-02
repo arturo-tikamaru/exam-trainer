@@ -1,9 +1,10 @@
+import type { Answer } from './answer-schema.ts'
 import type { ExamRequest, Subject } from './exam-schema.ts'
 
 export type StudyEvent =
   | { readonly type: 'exam-requested'; readonly request: ExamRequest }
   | { readonly type: 'exam-started' }
-  | { readonly type: 'answer-given'; readonly questionId: string; readonly answer: number | string }
+  | { readonly type: 'answer-given'; readonly questionId: string; readonly answer: Answer }
   | { readonly type: 'answer-cleared'; readonly questionId: string }
   | { readonly type: 'answer-rated'; readonly questionId: string; readonly isUnsure: boolean }
   | { readonly type: 'question-opened'; readonly position: number }

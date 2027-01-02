@@ -25,18 +25,24 @@ export const QuestionPanel = ({
     send({ type: 'question-opened', position: next })
   }
   if (question === undefined) throw new Error(`No question at position ${position}`)
+  const isMarkable = question.kind === 'essay' && question.sketch !== null
   const isLast = position === exam.questions.length - 1
 
   return (
-    <main className={styles.panel}>
+    <main className={styles.panel} data-wide={isMarkable}>
       <header className={styles.top}>
         <QuestionMap state={state} onOpen={open} />
         {status}
       </header>
       <section className={styles.question} key={question.id}>
         <h1>{question.prompt}</h1>
-        <StudyImage subject={exam.subject} name={question.image} />
-        <QuestionForm question={question} answer={answers[question.id]} send={send} />
+        <StudyImage subject={exam.subject} name={isMarkable ? null : question.image} />
+        <QuestionForm
+          question={question}
+          subject={exam.subject}
+          answer={answers[question.id]}
+          send={send}
+        />
         {question.kind === 'choice' && question.id in answers ? (
           <Button
             variant="ghost"

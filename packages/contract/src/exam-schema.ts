@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { sketchSchema } from './sketch-schema.ts'
 
 const optionsPerQuestion = 4
 
@@ -36,6 +37,7 @@ const essayQuestionSchema = z.object({
   keyPoints: z.array(z.string().min(1)).min(1),
   source: sourceSchema,
   image: z.string().nullable(),
+  sketch: sketchSchema.nullish().transform((sketch) => sketch ?? null),
 })
 
 const questionSchema = z.discriminatedUnion('kind', [choiceQuestionSchema, essayQuestionSchema])
@@ -65,8 +67,6 @@ export const essayGradeSchema = z.object({
   coveredKeyPoints: z.array(z.int().min(0)),
   comment: z.string().min(1),
 })
-
-export const answersSchema = z.record(z.string(), z.union([z.number(), z.string()]))
 
 export type Source = z.infer<typeof sourceSchema>
 export type Subject = z.infer<typeof subjectSchema>

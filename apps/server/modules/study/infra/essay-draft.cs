@@ -24,7 +24,7 @@ public sealed record EssayDraft(
             : null;
     }
 
-    public Question ToQuestion(string id, double points) =>
+    public EssayQuestion ToQuestion(string id, double points) =>
         new EssayQuestion(id, Prompt, Source, points, [.. KeyPoints.Select(point => point.Text)])
         {
             Image = Image,

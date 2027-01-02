@@ -58,7 +58,10 @@ public sealed record EssayQuestion(
     Source Source,
     double Points,
     ImmutableArray<string> KeyPoints
-) : Question(Id, Prompt, Source);
+) : Question(Id, Prompt, Source)
+{
+    public Sketch? Sketch { get; init; }
+}
 
 public sealed record Exam(
     Subject Subject,
@@ -67,7 +70,21 @@ public sealed record Exam(
     double WrongAnswerPenalty,
     double ChoicePoints,
     ImmutableArray<Question> Questions
-);
+)
+{
+    public Exam WithSketches(ImmutableDictionary<string, Sketch> sketches) =>
+        this with
+        {
+            Questions =
+            [
+                .. Questions.Select(question =>
+                    question is EssayQuestion { Image: { } image } essay
+                        ? essay with { Sketch = sketches.GetValueOrDefault(image) }
+                        : question
+                ),
+            ],
+        };
+}
 
 public sealed record EssayGrade(
     string QuestionId,

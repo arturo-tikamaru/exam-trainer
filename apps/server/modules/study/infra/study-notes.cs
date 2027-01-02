@@ -25,6 +25,12 @@ public sealed class StudyNotes(AppSettings settings, ActivityLog log) : IStudyNo
         subject => NoteFiles.ReadAll(settings.NotesOf(subject))
     );
 
+    private readonly Dictionary<Subject, ImmutableDictionary<string, Sketch>> sketches =
+        Subjects.All.ToDictionary(
+            subject => subject,
+            subject => NoteFiles.ReadSketches(settings.NotesOf(subject))
+        );
+
     public ImmutableArray<Topic> TopicsOf(Subject subject) => topics[subject];
 
     public ImmutableArray<NotePart> PartsOf(Subject subject, ImmutableArray<string>? chosen = null) =>
@@ -45,6 +51,8 @@ public sealed class StudyNotes(AppSettings settings, ActivityLog log) : IStudyNo
             log.Error("discarded", $"{subject}, {source.Section}, {image}, temas {(chosen is { } ids ? string.Join(' ', ids) : "todos")}: {source.Quote}");
         return isVerified;
     }
+
+    public ImmutableDictionary<string, Sketch> SketchesOf(Subject subject) => sketches[subject];
 
     public string? ImageOf(Subject subject, string name) => images[subject].GetValueOrDefault(name);
 

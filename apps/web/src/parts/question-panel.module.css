@@ -8,6 +8,14 @@
   grid-template-rows: auto 1fr auto;
   gap: 2.5rem;
 }
+.panel[data-wide='true'] {
+  max-width: 72rem;
+}
+@media (min-width: 64rem) and (max-width: 95rem) {
+  .panel[data-wide='true']:not(:has(+ aside)) > footer {
+    padding-right: 10rem;
+  }
+}
 .top {
   display: flex;
   align-items: flex-start;

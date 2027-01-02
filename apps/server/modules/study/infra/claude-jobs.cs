@@ -54,10 +54,12 @@ public sealed class ClaudeJobs(
             cancellation
         );
         return new ExamDrafted(
-            draft.ToExam(
-                state.Request,
-                (source, image) => notes.Verifies(state.Request.Subject, source, image, state.Request.Topics)
-            )
+            draft
+                .ToExam(
+                    state.Request,
+                    (source, image) => notes.Verifies(state.Request.Subject, source, image, state.Request.Topics)
+                )
+                ?.WithSketches(notes.SketchesOf(state.Request.Subject))
         );
     }
 

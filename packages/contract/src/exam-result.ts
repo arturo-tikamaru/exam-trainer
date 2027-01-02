@@ -1,9 +1,11 @@
 import { z } from 'zod'
+import { zoneResultSchema } from './sketch-schema.ts'
 
 const questionResultSchema = z.object({
   questionId: z.string(),
   outcome: z.enum(['correct', 'wrong', 'blank', 'graded']),
   points: z.number(),
+  zones: z.array(zoneResultSchema),
 })
 
 export const examResultSchema = z.object({

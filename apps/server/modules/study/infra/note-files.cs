@@ -34,6 +34,17 @@ public static class NoteFiles
             : [];
     }
 
+    public static ImmutableDictionary<string, Sketch> ReadSketches(string folder)
+    {
+        var path = Path.Combine(folder, "sketches.json");
+        return File.Exists(path)
+            ? JsonSerializer.Deserialize(
+                File.ReadAllText(path),
+                JsonContext.Default.ImmutableDictionaryStringSketch
+            )!
+            : ImmutableDictionary<string, Sketch>.Empty;
+    }
+
     public static string ReadAll(string folder) =>
         Directory.Exists(folder)
             ? string.Join('\n', Directory.EnumerateFiles(folder, "*.txt").Select(File.ReadAllText).Select(Quotes.Simplify))

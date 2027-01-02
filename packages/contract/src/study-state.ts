@@ -1,13 +1,8 @@
 import { z } from 'zod'
+import { answersSchema } from './answer-schema.ts'
 import { examResultSchema, guessResultSchema } from './exam-result.ts'
 import { cardSchema } from './card-schema.ts'
-import {
-  answersSchema,
-  essayGradeSchema,
-  examRequestSchema,
-  examSchema,
-  subjectSchema,
-} from './exam-schema.ts'
+import { essayGradeSchema, examRequestSchema, examSchema, subjectSchema } from './exam-schema.ts'
 import { ticketSchema } from './ticket-schema.ts'
 
 const unsureSchema = z

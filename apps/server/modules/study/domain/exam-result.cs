@@ -12,7 +12,10 @@ public enum Outcome
     [JsonStringEnumMemberName("graded")] Graded,
 }
 
-public sealed record QuestionResult(string QuestionId, Outcome Outcome, double Points);
+public sealed record QuestionResult(string QuestionId, Outcome Outcome, double Points)
+{
+    public ImmutableArray<ZoneResult> Zones { get; init; } = [];
+}
 
 public sealed record ExamResult(
     ImmutableArray<QuestionResult> Questions,
@@ -69,15 +72,20 @@ public sealed record ExamResult(
         ImmutableArray<EssayGrade> grades
     )
     {
-        if (!answers.ContainsKey(question.Id))
-            return new(question.Id, Outcome.Blank, 0);
+        var answer = answers.GetValueOrDefault(question.Id);
+        ImmutableArray<ZoneResult> zones = question.Sketch is { } sketch
+            ? SketchGrader.Grade(sketch, answer?.Marks)
+            : [];
+        if (answer is null)
+            return new(question.Id, Outcome.Blank, 0) { Zones = zones };
         var covered = grades
             .Where(grade => grade.QuestionId == question.Id)
             .SelectMany(grade => grade.CoveredKeyPoints)
             .Where(index => index >= 0 && index < question.KeyPoints.Length)
             .Distinct()
             .Count();
-        var share = (double)covered / question.KeyPoints.Length;
-        return new(question.Id, Outcome.Graded, share * question.Points);
+        var earned = covered + zones.Sum(zone => zone.Share);
+        var share = earned / (question.KeyPoints.Length + zones.Length);
+        return new(question.Id, Outcome.Graded, share * question.Points) { Zones = zones };
     }
 }
