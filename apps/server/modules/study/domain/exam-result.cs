@@ -16,6 +16,11 @@ public sealed record QuestionResult(string QuestionId, Outcome Outcome, double P
 {
     public ImmutableArray<ZoneResult> Zones { get; init; } = [];
     public ImmutableArray<BoxResult> Boxes { get; init; } = [];
+
+    [JsonIgnore]
+    public double PictureShare => PicturePoints / Math.Max(1, Zones.Length + Boxes.Length);
+
+    private double PicturePoints => Zones.Sum(zone => zone.Share) + Boxes.Count(box => box.IsRight);
 }
 
 public sealed record ExamResult(

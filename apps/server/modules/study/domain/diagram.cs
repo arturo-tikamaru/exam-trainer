@@ -20,8 +20,3 @@ public sealed record Diagram(
 );
 
 public sealed record BoxResult(string BoxId, bool IsRight);
-
-public sealed record Practice(
-    ImmutableDictionary<string, Sketch> Sketches,
-    ImmutableDictionary<string, Diagram> Diagrams
-);

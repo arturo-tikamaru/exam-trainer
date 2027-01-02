@@ -13,8 +13,20 @@ public sealed class StudyMaterial(IStudyNotes notes, IRecordStore records, IDeck
         var notRepeated = prepared.IsEmpty
             ? ""
             : $"\nYa tiene preparadas estas preguntas, no las repitas:\n{string.Join('\n', prepared.Select(question => $"- {question.Prompt}"))}";
-        return ForFormat(request, prepared.Select(question => question.Source.Quote)) + notRepeated + PracticePrompts.ForExam(notes.PracticeOf(request.Subject)) + Limit(request.Subject, request.Topics);
+        return ForFormat(request, prepared.Select(question => question.Source.Quote)) + notRepeated + NotMistakes(request.Subject) + PracticePrompts.ForExam(PracticeFor(request, prepared)) + Limit(request.Subject, request.Topics);
     }
+
+    private Practice PracticeFor(ExamRequest request, ImmutableArray<Question> prepared)
+    {
+        var practice = notes.PracticeOf(request.Subject);
+        var rotation = new PracticeRotation(practice, records.RecordsOf(request.Subject), prepared);
+        return practice.Only(rotation.Pick(ExamBlueprint.For(request).Images, request.Format == ExamFormat.Mistakes));
+    }
+
+    private string NotMistakes(Subject subject) =>
+        PracticePrompts.NotMistakes(
+            records.RecordsOf(subject).SelectMany(record => record.Review.Exam.Questions).Where(notes.PracticeOf(subject).IsOutdated)
+        );
 
     private string ForFormat(ExamRequest request, IEnumerable<string> preparedQuotes) =>
         request.Format switch
@@ -25,7 +37,7 @@ public sealed class StudyMaterial(IStudyNotes notes, IRecordStore records, IDeck
         };
 
     public string ForCards(Subject subject, ImmutableArray<string>? topics) =>
-        Pick(subject, topics, decks.QuotesOf(subject)) + Limit(subject, topics);
+        Pick(subject, topics, decks.QuotesOf(subject)) + NotMistakes(subject) + Limit(subject, topics);
 
     private string Pick(
         Subject subject,

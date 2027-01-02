@@ -10,7 +10,7 @@ public static class PracticePrompts
         "Solo puede contestar escribiendo: no pidas dibujar, señalar, marcar ni colocar. Pide nombrar, ordenar o explicar.";
 
     public static string ForExam(Practice practice) =>
-        practice.Sketches.IsEmpty && practice.Diagrams.IsEmpty
+        practice.IsEmpty
             ? $"\n{OnlyWriting}"
             : $"""
 
@@ -19,11 +19,16 @@ public static class PracticePrompts
                 {List(practice.Sketches, NamesOf)}
                 Esquemas: escribe un nombre en cada casilla vacía.
                 {List(practice.Diagrams, NamesOf)}
-                Las preguntas prácticas usan estas imágenes. Si hay dos, una es de foto y la otra de esquema; si hay una, elige el tipo que menos haya salido en past-exams.
+                Las preguntas prácticas usan justo estas imágenes, una en cada una. Las ha elegido el programa según lo que ya ha practicado: no las cambies por otras de images/catalog.md.
                 El enunciado tiene dos frases cortas. En una foto, la primera pide señalar todas sus zonas, con estos nombres, sin decir dónde están. En un esquema, pregunta en qué zonas se divide y pide colocarlas en la imagen, sin decir ningún nombre de las casillas. La segunda frase pide explicar algo por escrito.
                 Sus puntos clave son de 3 a 5 y tratan solo de lo que se explica por escrito: nunca de dónde está una zona ni de qué nombre va en una casilla.
                 En las demás preguntas: {OnlyWriting}
                 """;
+
+    public static string NotMistakes(IEnumerable<Question> outdated) =>
+        string.Join(", ", outdated.Select(question => question.Id)) is { Length: > 0 } ids
+            ? $"\nEstas preguntas de past-exams pedían situar zonas en una imagen y solo dejaban escribir. No cuentan como falladas: {ids}."
+            : "";
 
     public static string Describe(Question question)
     {

@@ -39,9 +39,13 @@ public sealed class TodayPlan(
     private TopicOption? WeakestOf(Subject subject)
     {
         var chosen = topics.ChosenOf(subject);
+        var practice = notes.PracticeOf(subject);
         var marks = records
             .RecordsOf(subject)
-            .SelectMany(record => TopicMarks.Of(record.Review, question => TopicOf(subject, question)))
+            .SelectMany(record => TopicMarks.Of(
+                record.Review,
+                question => practice.IsOutdated(question) ? null : TopicOf(subject, question)
+            ))
             .Where(mark => chosen is null || chosen.Value.Contains(mark.Topic));
         var weakest = TopicMarks.WeakestOf(marks);
         return notes
