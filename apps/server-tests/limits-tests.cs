@@ -44,6 +44,8 @@ public class LimitsTests
     [InlineData(Host, "https://evil.example", "application/json", false)]
     [InlineData(Host, null, "application/json", false)]
     [InlineData(Host, $"http://{Host}", "text/plain", false)]
+    [InlineData(Host, $"http://{Host}", "application/zip", true)]
+    [InlineData("evil.example", "http://evil.example", "application/zip", false)]
     public void Other_sites_cannot_send_requests(string host, string? origin, string type, bool ok)
     {
         var request = new DefaultHttpContext().Request;

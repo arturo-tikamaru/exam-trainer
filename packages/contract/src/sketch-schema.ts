@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-const pointSchema = z.object({ x: z.number(), y: z.number() })
+export const pointSchema = z.object({ x: z.number(), y: z.number() })
 
 export const strokeSchema = z.object({ from: pointSchema, to: pointSchema })
 

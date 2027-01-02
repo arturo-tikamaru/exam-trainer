@@ -37,7 +37,11 @@ pnpm check    # formato, lint, tipos, pruebas y fallow
 
 Cada asignatura es una carpeta de `study-data/notes/` con los apuntes en `.txt`, un `plan.md` y un
 `topics.json` con los temas. Si hay fotos para señalar zonas, `sketches.json` lleva la solución y el
-margen de error de cada una. Los estados de la aplicación están dibujados en `docs/states/`.
+margen de error de cada una. Si hay esquemas con casillas, `diagrams.json` lleva su sitio y su nombre.
+Los estados de la aplicación están dibujados en `docs/states/`.
+
+`pnpm material` comprime esas carpetas en `dist/apuntes.zip`. En la aplicación se añade desde «Más»,
+«Apuntes y soluciones»: sustituye los archivos con el mismo nombre y no borra ninguno.
 
 ## Publicar una versión
 

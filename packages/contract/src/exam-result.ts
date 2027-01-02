@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { boxResultSchema } from './diagram-schema.ts'
 import { zoneResultSchema } from './sketch-schema.ts'
 
 const questionResultSchema = z.object({
@@ -6,6 +7,7 @@ const questionResultSchema = z.object({
   outcome: z.enum(['correct', 'wrong', 'blank', 'graded']),
   points: z.number(),
   zones: z.array(zoneResultSchema),
+  boxes: z.array(boxResultSchema),
 })
 
 export const examResultSchema = z.object({

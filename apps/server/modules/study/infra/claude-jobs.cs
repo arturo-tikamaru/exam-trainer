@@ -59,7 +59,7 @@ public sealed class ClaudeJobs(
                     state.Request,
                     (source, image) => notes.Verifies(state.Request.Subject, source, image, state.Request.Topics)
                 )
-                ?.WithSketches(notes.SketchesOf(state.Request.Subject))
+                ?.WithPractice(notes.PracticeOf(state.Request.Subject))
         );
     }
 

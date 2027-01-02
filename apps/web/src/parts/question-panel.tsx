@@ -25,7 +25,7 @@ export const QuestionPanel = ({
     send({ type: 'question-opened', position: next })
   }
   if (question === undefined) throw new Error(`No question at position ${position}`)
-  const isMarkable = question.kind === 'essay' && question.sketch !== null
+  const isMarkable = question.kind === 'essay' && (question.sketch ?? question.diagram) !== null
   const isLast = position === exam.questions.length - 1
 
   return (

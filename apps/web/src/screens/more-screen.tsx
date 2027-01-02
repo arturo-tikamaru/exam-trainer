@@ -2,6 +2,7 @@ import { useState, type ReactElement } from 'react'
 import { Button } from '../components/arc/button/button.tsx'
 import { ActionRow } from '../parts/action-row.tsx'
 import { LogsRow } from '../parts/logs-row.tsx'
+import { MaterialRow } from '../parts/material-row.tsx'
 import { SectionNav } from '../parts/section-nav.tsx'
 import { TicketList } from '../parts/ticket-list.tsx'
 import { UpdateRow } from '../parts/update-row.tsx'
@@ -57,6 +58,7 @@ export const MoreScreen = ({
                 Ver errores
               </Button>
             </ActionRow>
+            <MaterialRow />
             <LogsRow />
           </ul>
         )}

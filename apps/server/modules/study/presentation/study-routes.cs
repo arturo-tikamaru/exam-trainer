@@ -22,6 +22,8 @@ public enum TaskAction
 
 public sealed record TaskRequest(string Id, TaskAction Action);
 
+public sealed record MaterialView(int Files);
+
 public static class StudyRoutes
 {
     public static void MapStudy(this WebApplication app)
@@ -52,6 +54,13 @@ public static class StudyRoutes
                     is { } path
                     ? Results.File(path, "image/jpeg")
                     : Results.NotFound()
+        );
+        app.MapPost(
+            "/api/material",
+            async (HttpRequest request, IMaterialImport material) =>
+                await material.AddAsync(request.Body, request.HttpContext.RequestAborted) is { } files
+                    ? Results.Ok(new MaterialView(files))
+                    : Results.BadRequest()
         );
         app.MapPost(
             "/api/records",

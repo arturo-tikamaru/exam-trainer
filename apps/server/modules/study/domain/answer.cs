@@ -8,13 +8,21 @@ namespace ExamTrainer.Study.Domain;
 public sealed record Answer(
     int? Choice,
     string? Essay,
-    ImmutableDictionary<string, Stroke>? Marks = null
+    ImmutableDictionary<string, Stroke>? Marks = null,
+    ImmutableDictionary<string, string>? Labels = null
 )
 {
     public bool HasText => !string.IsNullOrWhiteSpace(Essay);
 }
 
-public sealed record MarkedAnswer(string Essay, ImmutableDictionary<string, Stroke> Marks);
+public sealed record PracticalAnswer(string Essay)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableDictionary<string, Stroke>? Marks { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ImmutableDictionary<string, string>? Labels { get; init; }
+}
 
 public sealed class AnswerConverter : JsonConverter<Answer>
 {
@@ -27,27 +35,27 @@ public sealed class AnswerConverter : JsonConverter<Answer>
         {
             JsonTokenType.Number => new Answer(reader.GetInt32(), null),
             JsonTokenType.String => new Answer(null, reader.GetString()),
-            JsonTokenType.StartObject => ReadMarked(ref reader),
-            _ => throw new JsonException("An answer is an option number, a text or a marked photo"),
+            JsonTokenType.StartObject => ReadPractical(ref reader),
+            _ => throw new JsonException("An answer is an option number, a text or a practical answer"),
         };
 
     public override void Write(Utf8JsonWriter writer, Answer value, JsonSerializerOptions options)
     {
         if (value.Choice is { } choice)
             writer.WriteNumberValue(choice);
-        else if (value.Marks is { } marks)
+        else if (value.Marks is not null || value.Labels is not null)
             JsonSerializer.Serialize(
                 writer,
-                new MarkedAnswer(value.Essay ?? "", marks),
-                JsonContext.Default.MarkedAnswer
+                new PracticalAnswer(value.Essay ?? "") { Marks = value.Marks, Labels = value.Labels },
+                JsonContext.Default.PracticalAnswer
             );
         else
             writer.WriteStringValue(value.Essay);
     }
 
-    private static Answer ReadMarked(ref Utf8JsonReader reader)
+    private static Answer ReadPractical(ref Utf8JsonReader reader)
     {
-        var marked = JsonSerializer.Deserialize(ref reader, JsonContext.Default.MarkedAnswer)!;
-        return new(null, marked.Essay, marked.Marks);
+        var answer = JsonSerializer.Deserialize(ref reader, JsonContext.Default.PracticalAnswer)!;
+        return new(null, answer.Essay, answer.Marks, answer.Labels);
     }
 }

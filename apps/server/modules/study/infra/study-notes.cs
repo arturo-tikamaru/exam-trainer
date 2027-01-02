@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Text;
 using ExamTrainer.Core;
 using ExamTrainer.Core.Logging;
 using ExamTrainer.Study.Domain;
@@ -8,35 +7,19 @@ namespace ExamTrainer.Study.Infra;
 
 public sealed class StudyNotes(AppSettings settings, ActivityLog log) : IStudyNotes
 {
-    private readonly Dictionary<Subject, Dictionary<string, string>> images = Subjects.All.ToDictionary(
-        subject => subject,
-        subject => NoteFiles.ImagesIn(settings.NotesOf(subject))
-    );
-    private readonly Dictionary<Subject, ImmutableArray<Topic>> topics = Subjects.All.ToDictionary(
-        subject => subject,
-        subject => NoteFiles.ReadTopics(settings.NotesOf(subject))
-    );
-    private readonly Dictionary<Subject, ImmutableArray<NotePart>> parts = Subjects.All.ToDictionary(
-        subject => subject,
-        subject => NoteFiles.SplitAll(settings.NotesOf(subject), NoteFiles.ReadTopics(settings.NotesOf(subject)))
-    );
-    private readonly Dictionary<Subject, string> texts = Subjects.All.ToDictionary(
-        subject => subject,
-        subject => NoteFiles.ReadAll(settings.NotesOf(subject))
-    );
+    private volatile Dictionary<Subject, SubjectNotes> library = ReadAll(settings);
 
-    private readonly Dictionary<Subject, ImmutableDictionary<string, Sketch>> sketches =
-        Subjects.All.ToDictionary(
-            subject => subject,
-            subject => NoteFiles.ReadSketches(settings.NotesOf(subject))
-        );
+    public void Reload() => library = ReadAll(settings);
 
-    public ImmutableArray<Topic> TopicsOf(Subject subject) => topics[subject];
+    public ImmutableArray<Topic> TopicsOf(Subject subject) => library[subject].Topics;
 
-    public ImmutableArray<NotePart> PartsOf(Subject subject, ImmutableArray<string>? chosen = null) =>
-        chosen is { } ids
-            ? parts[subject].RemoveAll(part => part.Topic is null || !ids.Contains(part.Topic))
-            : parts[subject];
+    public ImmutableArray<NotePart> PartsOf(Subject subject, ImmutableArray<string>? chosen = null)
+    {
+        var parts = library[subject].Parts;
+        return chosen is { } ids
+            ? parts.RemoveAll(part => part.Topic is null || !ids.Contains(part.Topic))
+            : parts;
+    }
 
     public bool Verifies(
         Subject subject,
@@ -52,15 +35,38 @@ public sealed class StudyNotes(AppSettings settings, ActivityLog log) : IStudyNo
         return isVerified;
     }
 
-    public ImmutableDictionary<string, Sketch> SketchesOf(Subject subject) => sketches[subject];
+    public Practice PracticeOf(Subject subject) => library[subject].Practice;
 
-    public string? ImageOf(Subject subject, string name) => images[subject].GetValueOrDefault(name);
+    public string? ImageOf(Subject subject, string name) => library[subject].Images.GetValueOrDefault(name);
 
     public bool Contains(Subject subject, string quote, ImmutableArray<string>? chosen = null) =>
         Quotes.IsIn(
             chosen is null
-                ? texts[subject]
+                ? library[subject].Text
                 : string.Concat(PartsOf(subject, chosen).Select(part => part.Simplified)),
             quote
         );
+
+    private static Dictionary<Subject, SubjectNotes> ReadAll(AppSettings settings) =>
+        Subjects.All.ToDictionary(subject => subject, subject => Read(settings.NotesOf(subject)));
+
+    private static SubjectNotes Read(string folder)
+    {
+        var topics = NoteFiles.ReadTopics(folder);
+        return new(
+            NoteFiles.ImagesIn(folder),
+            topics,
+            NoteFiles.SplitAll(folder, topics),
+            NoteFiles.ReadAll(folder),
+            NoteFiles.ReadPractice(folder)
+        );
+    }
+
+    private sealed record SubjectNotes(
+        Dictionary<string, string> Images,
+        ImmutableArray<Topic> Topics,
+        ImmutableArray<NotePart> Parts,
+        string Text,
+        Practice Practice
+    );
 }

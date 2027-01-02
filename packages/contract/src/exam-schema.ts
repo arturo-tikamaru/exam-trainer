@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { diagramSchema } from './diagram-schema.ts'
 import { sketchSchema } from './sketch-schema.ts'
 
 const optionsPerQuestion = 4
@@ -38,6 +39,7 @@ const essayQuestionSchema = z.object({
   source: sourceSchema,
   image: z.string().nullable(),
   sketch: sketchSchema.nullish().transform((sketch) => sketch ?? null),
+  diagram: diagramSchema.nullish().transform((diagram) => diagram ?? null),
 })
 
 const questionSchema = z.discriminatedUnion('kind', [choiceQuestionSchema, essayQuestionSchema])

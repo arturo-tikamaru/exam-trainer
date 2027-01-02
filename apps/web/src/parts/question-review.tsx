@@ -1,14 +1,13 @@
 import type { ReactElement } from 'react'
-import { essayOf, marksOf, type Answer } from 'contract/answer-schema.ts'
+import { essayOf, type Answer } from 'contract/answer-schema.ts'
 import type { QuestionResult } from 'contract/exam-result.ts'
 import type { EssayGrade, Question, Subject } from 'contract/exam-schema.ts'
 import { Badge } from '../components/arc/badge/badge.tsx'
 import { Button } from '../components/arc/button/button.tsx'
 import { EssayReview } from './essay-review.tsx'
+import { PictureReview } from './picture-review.tsx'
 import styles from './question-review.module.css'
-import { SketchReview } from './sketch-review.tsx'
 import { SourceQuote } from './source-quote.tsx'
-import { StudyImage } from './study-image.tsx'
 
 const outcomeBadges = {
   correct: { tone: 'success', label: 'Acierto' },
@@ -23,7 +22,7 @@ export const QuestionReview = ({
   subject,
   answer,
   isUnsure,
-  result: { outcome, points, zones },
+  result,
   grade,
   onAsk,
 }: {
@@ -40,17 +39,9 @@ export const QuestionReview = ({
     <h2>
       {number}. {question.prompt}
     </h2>
-    {question.kind === 'essay' && question.sketch !== null && question.image !== null ? (
-      <SketchReview
-        photo={{ subject, image: question.image, sketch: question.sketch }}
-        marks={marksOf(answer)}
-        results={zones}
-      />
-    ) : (
-      <StudyImage subject={subject} name={question.image} />
-    )}
+    <PictureReview question={question} subject={subject} answer={answer} result={result} />
     <div className={styles.badges}>
-      <Badge tone={outcomeBadges[outcome].tone}>{outcomeBadges[outcome].label}</Badge>
+      <Badge tone={outcomeBadges[result.outcome].tone}>{outcomeBadges[result.outcome].label}</Badge>
       {isUnsure ? <Badge tone="warning">Con dudas, repásala</Badge> : null}
     </div>
     {question.kind === 'essay' ? (
@@ -59,11 +50,13 @@ export const QuestionReview = ({
         answer={essayOf(answer)}
         isBlank={answer === undefined}
         grade={grade}
-        points={points}
+        points={result.points}
       />
     ) : (
       <>
-        {outcome === 'wrong' ? <p>Tu respuesta: {question.options[Number(answer)]}</p> : null}
+        {result.outcome === 'wrong' ? (
+          <p>Tu respuesta: {question.options[Number(answer)]}</p>
+        ) : null}
         <p>
           <strong>{question.options[question.correctIndex]}.</strong> {question.explanation}
         </p>

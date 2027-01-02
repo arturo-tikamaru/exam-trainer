@@ -13,7 +13,7 @@ public sealed class StudyMaterial(IStudyNotes notes, IRecordStore records, IDeck
         var notRepeated = prepared.IsEmpty
             ? ""
             : $"\nYa tiene preparadas estas preguntas, no las repitas:\n{string.Join('\n', prepared.Select(question => $"- {question.Prompt}"))}";
-        return ForFormat(request, prepared.Select(question => question.Source.Quote)) + notRepeated + SketchPrompts.ForExam(notes.SketchesOf(request.Subject)) + Limit(request.Subject, request.Topics);
+        return ForFormat(request, prepared.Select(question => question.Source.Quote)) + notRepeated + PracticePrompts.ForExam(notes.PracticeOf(request.Subject)) + Limit(request.Subject, request.Topics);
     }
 
     private string ForFormat(ExamRequest request, IEnumerable<string> preparedQuotes) =>

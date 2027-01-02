@@ -61,6 +61,7 @@ public sealed record EssayQuestion(
 ) : Question(Id, Prompt, Source)
 {
     public Sketch? Sketch { get; init; }
+    public Diagram? Diagram { get; init; }
 }
 
 public sealed record Exam(
@@ -72,14 +73,18 @@ public sealed record Exam(
     ImmutableArray<Question> Questions
 )
 {
-    public Exam WithSketches(ImmutableDictionary<string, Sketch> sketches) =>
+    public Exam WithPractice(Practice practice) =>
         this with
         {
             Questions =
             [
                 .. Questions.Select(question =>
                     question is EssayQuestion { Image: { } image } essay
-                        ? essay with { Sketch = sketches.GetValueOrDefault(image) }
+                        ? essay with
+                        {
+                            Sketch = practice.Sketches.GetValueOrDefault(image),
+                            Diagram = practice.Diagrams.GetValueOrDefault(image),
+                        }
                         : question
                 ),
             ],

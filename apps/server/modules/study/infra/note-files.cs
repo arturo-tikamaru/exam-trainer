@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using ExamTrainer.Core;
 using ExamTrainer.Study.Domain;
 
@@ -34,19 +35,22 @@ public static class NoteFiles
             : [];
     }
 
-    public static ImmutableDictionary<string, Sketch> ReadSketches(string folder)
-    {
-        var path = Path.Combine(folder, "sketches.json");
-        return File.Exists(path)
-            ? JsonSerializer.Deserialize(
-                File.ReadAllText(path),
-                JsonContext.Default.ImmutableDictionaryStringSketch
-            )!
-            : ImmutableDictionary<string, Sketch>.Empty;
-    }
+    public static Practice ReadPractice(string folder) =>
+        new(
+            ReadByImage(Path.Combine(folder, "sketches.json"), JsonContext.Default.ImmutableDictionaryStringSketch),
+            ReadByImage(Path.Combine(folder, "diagrams.json"), JsonContext.Default.ImmutableDictionaryStringDiagram)
+        );
 
     public static string ReadAll(string folder) =>
         Directory.Exists(folder)
             ? string.Join('\n', Directory.EnumerateFiles(folder, "*.txt").Select(File.ReadAllText).Select(Quotes.Simplify))
             : "";
+
+    private static ImmutableDictionary<string, T> ReadByImage<T>(
+        string path,
+        JsonTypeInfo<ImmutableDictionary<string, T>> type
+    ) =>
+        File.Exists(path) && JsonSerializer.Deserialize(File.ReadAllText(path), type) is { } images
+            ? images
+            : ImmutableDictionary<string, T>.Empty;
 }

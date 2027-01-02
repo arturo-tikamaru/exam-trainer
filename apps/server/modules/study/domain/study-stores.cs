@@ -50,3 +50,8 @@ public interface ITopicStore
     ImmutableArray<string>? ChosenOf(Subject subject);
     void Choose(TopicsChosen chosen);
 }
+
+public interface IMaterialImport
+{
+    Task<int?> AddAsync(Stream zip, CancellationToken cancellation);
+}

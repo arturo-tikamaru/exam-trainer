@@ -9,6 +9,7 @@ public static class StudyModule
     public static IServiceCollection AddStudy(this IServiceCollection services) =>
         services
             .AddSingleton<IStudyNotes, StudyNotes>()
+            .AddSingleton<IMaterialImport, MaterialImport>()
             .AddSingleton<IRecordStore, RecordStore>()
             .AddSingleton<IDeckStore, DeckStore>()
             .AddSingleton<ITicketStore, TicketStore>()

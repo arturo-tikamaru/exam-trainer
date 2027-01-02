@@ -53,6 +53,7 @@ public sealed record ReportDraft(
             ) with
             {
                 Sketch = draft.Image == essay.Image ? essay.Sketch : null,
+                Diagram = draft.Image == essay.Image ? essay.Diagram : null,
             },
             _ => null,
         };

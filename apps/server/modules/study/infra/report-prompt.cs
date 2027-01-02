@@ -33,13 +33,13 @@ public static class ReportPrompt
                 cards.Queue.Find(card => card.Id == targetId),
                 JsonContext.Default.Card!
             );
-        var content = SketchPrompts.Describe(ReportTarget.QuestionOf(state, targetId)!);
+        var content = PracticePrompts.Describe(ReportTarget.QuestionOf(state, targetId)!);
         if (state is not Reviewing review || !review.Answers.TryGetValue(targetId, out var answer))
             return content;
         var grade = review.Grades.FirstOrDefault(grade => grade.QuestionId == targetId);
         return $"""
             {content}
-            Su respuesta: {JsonSerializer.Serialize(answer with { Marks = null }, JsonContext.Default.Answer)}
+            Su respuesta: {JsonSerializer.Serialize(answer with { Marks = null, Labels = null }, JsonContext.Default.Answer)}
             Cómo se corrigió: {JsonSerializer.Serialize(grade, JsonContext.Default.EssayGrade)}
             """;
     }

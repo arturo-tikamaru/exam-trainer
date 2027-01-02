@@ -97,14 +97,16 @@ public class SketchTests
     public void Only_photos_solved_in_class_can_be_marked()
     {
         var exam = Samples.Exam with { Questions = [Question, Question with { Id = "e2", Image = "cliff.jpg" }] };
-        var marked = exam.WithSketches(ImmutableDictionary<string, Sketch>.Empty.Add("beach.jpg", Beach));
+        var marked = exam.WithPractice(
+            new(ImmutableDictionary<string, Sketch>.Empty.Add("beach.jpg", Beach), ImmutableDictionary<string, Diagram>.Empty)
+        );
         Assert.Equal([Beach, null], marked.Questions.Cast<EssayQuestion>().Select(question => question.Sketch));
     }
 
     [Fact]
     public void The_agent_never_sees_the_coordinates()
     {
-        var described = SketchPrompts.Describe(Question);
+        var described = PracticePrompts.Describe(Question);
         Assert.Contains("ZMT, Playa, DPMT", described);
         Assert.DoesNotContain("\"points\":[", described);
     }

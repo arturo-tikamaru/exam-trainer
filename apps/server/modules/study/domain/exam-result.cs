@@ -15,6 +15,7 @@ public enum Outcome
 public sealed record QuestionResult(string QuestionId, Outcome Outcome, double Points)
 {
     public ImmutableArray<ZoneResult> Zones { get; init; } = [];
+    public ImmutableArray<BoxResult> Boxes { get; init; } = [];
 }
 
 public sealed record ExamResult(
@@ -76,16 +77,19 @@ public sealed record ExamResult(
         ImmutableArray<ZoneResult> zones = question.Sketch is { } sketch
             ? SketchGrader.Grade(sketch, answer?.Marks)
             : [];
+        ImmutableArray<BoxResult> boxes = question.Diagram is { } diagram
+            ? DiagramGrader.Grade(diagram, answer?.Labels)
+            : [];
         if (answer is null)
-            return new(question.Id, Outcome.Blank, 0) { Zones = zones };
+            return new(question.Id, Outcome.Blank, 0) { Zones = zones, Boxes = boxes };
         var covered = grades
             .Where(grade => grade.QuestionId == question.Id)
             .SelectMany(grade => grade.CoveredKeyPoints)
             .Where(index => index >= 0 && index < question.KeyPoints.Length)
             .Distinct()
             .Count();
-        var earned = covered + zones.Sum(zone => zone.Share);
-        var share = earned / (question.KeyPoints.Length + zones.Length);
-        return new(question.Id, Outcome.Graded, share * question.Points) { Zones = zones };
+        var earned = covered + zones.Sum(zone => zone.Share) + boxes.Count(box => box.IsRight);
+        var share = earned / (question.KeyPoints.Length + zones.Length + boxes.Length);
+        return new(question.Id, Outcome.Graded, share * question.Points) { Zones = zones, Boxes = boxes };
     }
 }

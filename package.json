@@ -1,6 +1,6 @@
 {
   "name": "exam-trainer",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -22,6 +22,7 @@
     "typecheck": "pnpm -r typecheck",
     "test": ".tools/dotnet/dotnet test --project apps/server-tests",
     "check": "prettier --check . && eslint . && pnpm typecheck && pnpm test && fallow",
+    "material": "mkdir -p dist && rm -f dist/apuntes.zip && cd study-data/notes && zip -qrXD ../../dist/apuntes.zip . -x '*.DS_Store'",
     "release": "node packages/scripts/src/release.ts",
     "publish:github": "gh release create \"v$npm_package_version\" dist/signed/* --target \"$(git rev-parse HEAD)\" --generate-notes"
   },
